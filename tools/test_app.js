@@ -195,30 +195,28 @@ const URL = process.env.APP_URL || 'http://localhost:8123/';
   const mf = JSON.parse(await (await fetch(URL + 'manifest.webmanifest')).text());
   ok(mf.name === 'LexCoach' && mf.short_name === 'LexCoach', 'Manifest: LexCoach');
   /* ---- Change-log nach Update (Wunsch 38) ---- */
-  ok(await p.evaluate(() => localStorage.getItem('rt.seen') === '11'), 'neuer Nutzer: Change-log gilt als gesehen, kein Pop-up');
+  ok(await p.evaluate(() => localStorage.getItem('rt.seen') === '12'), 'neuer Nutzer: Change-log gilt als gesehen, kein Pop-up');
   const c2 = await b.newContext({ viewport: { width: 390, height: 780 } });
   await c2.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', '1'); localStorage.setItem('rt.tour', 'true'); localStorage.setItem('rt.a2hs', 'true'); } });
   const q = await c2.newPage(); q.setDefaultTimeout(6000);
   await q.goto(URL); await q.waitForSelector('#ovl .clg');
-  ok((await q.textContent('#ovl')).includes('Neu in LexCoach') && (await q.textContent('#ovl')).includes('Hilfe nur in Fragen') && !(await q.locator('#ovl svg').count()), 'bestehender Nutzer sieht das Change-log (ohne Lexi)');
+  ok((await q.textContent('#ovl')).includes('Neu in LexCoach') && (await q.textContent('#ovl')).includes('Karteikarten für alle') && !(await q.locator('#ovl svg').count()), 'bestehender Nutzer sieht das Change-log (ohne Lexi)');
   await q.click('[data-act="log-more"]'); ok((await q.textContent('#ovl')).includes('Change-log'), 'Frühere Updates klappen auf');
   await q.click('[data-act="log-close"]'); await wait(300);
-  ok(await q.locator('#ovl').evaluate(e => e.innerHTML === '') && (await q.evaluate(() => localStorage.getItem('rt.seen'))) === '11', 'Alles klar schließt und merkt sich die Version');
+  ok(await q.locator('#ovl').evaluate(e => e.innerHTML === '') && (await q.evaluate(() => localStorage.getItem('rt.seen'))) === '12', 'Alles klar schließt und merkt sich die Version');
   await q.reload(); await wait(800); ok(await q.locator('#ovl .clg').count() === 0, 'nach Neuladen kein Pop-up mehr');
   await q.click('[data-act="settings"]'); await q.click('[data-s="chg"]');
   ok((await q.textContent('#app')).includes('Change-log') && (await q.textContent('#app')).includes('Erste Version'), 'Einstellungen: Change-log zeigt alle Updates');
-  ok(await q.locator('details.up').count() === 12 && await q.locator('details.up[open]').count() === 1, 'Change-log: 12 Updates, nur das neueste offen');
+  ok(await q.locator('details.up').count() === 13 && await q.locator('details.up[open]').count() === 1, 'Change-log: 13 Updates, nur das neueste offen');
   await c2.close();
   ok(await p.evaluate(() => { S.run = {items:[{q:{id:'t',f:'x',ref:'',lv:1,s:[{t:'a',w:true,k:''},{t:'b',w:false,k:'e'},{t:'c',w:true,k:''},{t:'d',w:false,k:'e'}]},p:{n:'4',label:'§ 4',title:'',text:'',stand:''},order:[0,1,2,3]}], i:0, pick:new Map([[0,true],[1,true]]), checked:false, res:[], klausur:null, saved:true, egg:false, demo:true}; S.view = 'quiz'; render(); const sticky = getComputedStyle(document.querySelector('.qstick')).position === 'sticky'; document.querySelector('[data-act="check"]').click(); const ok = document.querySelectorAll('.st.ok').length, bad = document.querySelectorAll('.st.bad').length, miss = document.querySelectorAll('.st.miss').length, sol = document.querySelectorAll('.cb.sol').length; return sticky && ok === 1 && bad === 3 && miss === 0 && sol === 4; }), 'Auflösung: grün/rot, kein Gelb, Frage-Kasten sticky');
-  /* ---- Karteikarten (Wunsch 41, versteckt hinter ?karten=1) ---- */
+  /* ---- Karteikarten (Wunsch 41, seit 3.0 für alle) ---- */
   const c3 = await b.newContext({ viewport: { width: 390, height: 780 } });
-  await c3.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', '1'); localStorage.setItem('rt.tour', 'true'); localStorage.setItem('rt.a2hs', 'true'); localStorage.setItem('rt.seen', '11'); } });
+  await c3.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', '1'); localStorage.setItem('rt.tour', 'true'); localStorage.setItem('rt.a2hs', 'true'); localStorage.setItem('rt.seen', '12'); } });
   const k = await c3.newPage(); k.setDefaultTimeout(6000);
   await k.goto(URL); await k.waitForSelector('#app'); await wait(500);
   await k.click('[data-act="tab"][data-v="home"]'); await wait(600);
-  ok(await k.locator('[data-act="mode-soon"]').count() === 1 && await k.locator('[data-act="mode"][data-m="k"]').count() === 0, 'Karteikarten ohne ?karten=1 gesperrt (Bald)');
-  await k.goto(URL + '?karten=1'); await k.waitForSelector('#app'); await wait(500);
-  await k.click('[data-act="tab"][data-v="home"]'); await wait(600);
+  ok(await k.locator('[data-act="mode-soon"]').count() === 0 && await k.locator('[data-act="mode"][data-m="k"]').count() === 1, 'Karteikarten für alle sichtbar, kein „Bald“');
   await k.click('[data-act="grp"][data-g="2"]'); await wait(300); await k.click('[data-act="tog"][data-p="43"]'); await wait(300); await k.click('[data-act="tog"][data-p="44"]'); await wait(300);
   const fN = async () => +((await k.textContent('.startbar')).match(/Start · (\d+) Fragen/) || [0, 0])[1];
   const nLM = await fN(); await k.click('[data-act="klv"][data-l="3"]'); await wait(300); const nAll = await fN();
@@ -241,6 +239,30 @@ const URL = process.env.APP_URL || 'http://localhost:8123/';
   const rf = k.locator('.kface .ref').first();
   if (await rf.count()) { await rf.click({ force: true }); await wait(400); ok((await k.textContent('#sheet')).includes('Abs.') && (await k.textContent('#sheet')).includes('Im RIS öffnen'), 'Verweis in Karte öffnet Pop-up mit Absatztext'); }
   else ok(false, 'Verweis in Karte vorhanden');
+  /* ---- Sicherung (Wunsch 57) ---- */
+  await k.evaluate(() => { localStorage.setItem('rt.hist2', JSON.stringify({'bdg-4-1':{last:4,n:1}})); localStorage.setItem('rt.stacks', JSON.stringify([{id:'s1', name:'Größe & „Test“', paras:['4']}])); closeSheet(); S.view = 'settings'; S.set = 'backup'; render(); }); await wait(500);
+  await k.click('[data-act="bk-make"]'); await wait(200);
+  const code = await k.inputValue('#bkout');
+  ok(code.startsWith('LEXCOACH1:') && await k.evaluate(() => localStorage.getItem('rt.bk') === null), 'Sicherung: Text erzeugt, gilt erst nach Kopieren/Teilen als gesichert');
+  await k.evaluate(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:() => Promise.resolve()}}));
+  await k.click('[data-act="bk-copy"]'); await wait(200);
+  ok(await k.evaluate(() => +localStorage.getItem('rt.bk') > 0), 'Sicherung: Zeitpunkt nach Kopieren gemerkt');
+  await k.evaluate(() => { localStorage.setItem('rt.hist2', '{}'); localStorage.setItem('rt.stacks', '[]'); localStorage.setItem('rt.cards', '{}'); localStorage.setItem('rt.flags', '["neu"]'); });
+  for (const bad of ['Unsinn', 'LEXCOACH1:abcd', code.slice(0, code.length - 40), 'LEXCOACH1:' + Buffer.from(JSON.stringify({app:'lexcoach', v:1, t:1, d:{'rt.hist2':'[1]'}})).toString('base64')]) {
+    await k.fill('#bkin', bad); await k.click('[data-act="bk-ask"]'); await wait(100);
+    ok(await k.locator('#bkask').isHidden() && (await k.textContent('#bkerr')).length > 10, 'Sicherung: ungültiger Text abgelehnt');
+  }
+  await k.setInputFiles('#bkfile', { name: 's.txt', mimeType: 'text/plain', buffer: Buffer.from(code) }); await wait(300);
+  await k.click('[data-act="bk-ask"]'); await wait(100);
+  ok((await k.textContent('#bksum')).includes('1 Fragen') && await k.evaluate(() => localStorage.getItem('rt.hist2') === '{}'), 'Sicherung: Zusammenfassung vor dem Ersetzen, noch nichts geändert');
+  await k.evaluate(() => { const o = Storage.prototype.setItem; let n = 0; window.__o = o; Storage.prototype.setItem = function(a, b){ if (++n === 3) throw new Error('voll'); return o.call(this, a, b); }; });
+  await k.click('[data-act="bk-yes"]'); await wait(200);
+  ok(await k.evaluate(() => { Storage.prototype.setItem = window.__o; return localStorage.getItem('rt.hist2') === '{}' && localStorage.getItem('rt.flags') === '["neu"]'; }), 'Sicherung: Speicher voll, alter Stand bleibt');
+  await k.click('[data-act="bk-yes"]'); await wait(1200);
+  ok(await k.evaluate(() => JSON.parse(localStorage.getItem('rt.hist2'))['bdg-4-1'].last === 4 && JSON.parse(localStorage.getItem('rt.stacks'))[0].name === 'Größe & „Test“' && Object.keys(JSON.parse(localStorage.getItem('rt.cards'))).length > 0 && localStorage.getItem('rt.tour') === 'true'), 'Sicherung: Lernstand wiederhergestellt');
+  ok(await k.evaluate(c => { const j = bkRead('Hallo ' + c + '\nGesendet von meinem iPhone'); localStorage.setItem('rt.cards', JSON.stringify({'k-4-1':'<img src=x>', 'k-4-2':2})); const B = cardBoxes(); return !!j && !('k-4-1' in B) && B['k-4-2'] === 2; }, code), 'Sicherung: Text rundherum stört nicht, fremde Fachwerte werden ignoriert');
+  k.once('dialog', d => d.accept()); await k.evaluate(() => ACT.reset());
+  ok(await k.evaluate(() => localStorage.getItem('rt.hist2') === '{}' && localStorage.getItem('rt.cards') === '{}'), 'Zurücksetzen löscht Fragen- und Kartenfortschritt');
   await c3.close();
   ok(errs.length === 0, 'keine Konsolenfehler ' + errs.join(' | '));
   await b.close();

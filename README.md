@@ -1,6 +1,6 @@
 # LexCoach (PWA)
 
-Multiple-Choice-Training für Gesetzestexte. Läuft im Browser, lässt sich auf dem iPhone-Home-Bildschirm installieren und funktioniert danach offline.
+Multiple-Choice-Training und Karteikarten für Gesetzestexte. Läuft im Browser, lässt sich auf dem iPhone-Home-Bildschirm installieren und funktioniert danach offline.
 
 ## Auf dem iPhone installieren
 1. Die Seite in **Safari** öffnen (`https://mathiasweb-create.github.io/lernapp/`).
@@ -10,7 +10,9 @@ Multiple-Choice-Training für Gesetzestexte. Läuft im Browser, lässt sich auf 
 - **Startseite:** Bei jedem Öffnen zuerst die Startseite mit Lexi (Maskottchen), den Gesetzen und den Neuigkeiten zum Gesetz (die zuletzt geänderten Paragrafen, Antippen öffnet das ganze Gesetz im RIS; Quelle `daten/news.json`). Titel „LexCoach“ antippen = zurück zur Startseite.
 - **Erster Start:** Hinweis „Zum Home-Bildschirm?“ (einmalig), danach eine kurze Tour mit Überspringen und Abbrechen. Die Tour lässt sich unter Einstellungen › Tutorial wiederholen.
 - **Lernen:** Paragrafen in Themen-Kästen wählen (Kasten antippen = öffnen, Feld links = ganze Gruppe wählen). Beim ersten Öffnen ist nichts gewählt. Start-Knopf zeigt die Fragenzahl.
-- **Frage:** Konkrete Fragestellung im Kasten, 4 Aussagen, alle zutreffenden ankreuzen. Danach Auflösung mit Erklärung bei falschen Aussagen und dem Gesetzestext.
+- **Frage:** Konkrete Fragestellung im Kasten, 4 Aussagen, bei jeder „Richtig“ oder „Falsch“ setzen oder auslassen. Danach Auflösung mit Erklärung bei falschen Aussagen und dem Gesetzestext.
+- **Karteikarten:** Auf „Lernen“ den Modus „Karteikarten“ wählen (208 Karten, `daten/karten_bdg.json`). Umdrehen, „Gewusst“ oder „Nicht gewusst“; drei Fächer bestimmen, welche Karten zuerst kommen.
+- **Sicherung (Einstellungen):** Lernstand als Text kopieren oder teilen und auf einem anderen Gerät laden. Laden ersetzt den dortigen Stand nach Rückfrage.
 - **Klausuren:** Auswahl unter „Lernen“ (Abschnitt „Klausuren“, antippen zum Öffnen) unter einem Namen speichern, laden oder entfernen. Der Reiter „Klausuren“ ist die Übersicht: Start, Teilen, Entfernen. „Start“ beginnt eine Klausur mit allen Fragen der gespeicherten Paragrafen; das Ergebnis (Punkte, Prozent, Note) kommt in die **Historie** unter „Statistik“.
 - **Verweise:** Strichliert unterstrichene Verweise auf andere Paragrafen oder Gesetze in den Aussagen antippen: ein kleines Fenster beschreibt kurz, worum es geht (Quelle `daten/verweise.json`).
 - **Einstellungen (Zahnrad):** Notenschlüssel (Standard: Note 1 ab 87,5 %, 2 ab 75 %, 3 ab 62,5 %, 4 ab 50 %, darunter 5), Lernen (Fragen pro Durchlauf per Schieberegler, Reihenfolge, nur unsichere Fragen), Darstellung (Hell/Dunkel/System, Schriftgröße, Bewegungen reduzieren, Sprüche von Lexi), Zum Home-Bildschirm, Tutorial und Rechtliches (Impressum, Datenschutz, Nutzung und Haftung, Quellen und Lizenzen).
@@ -20,14 +22,14 @@ Multiple-Choice-Training für Gesetzestexte. Läuft im Browser, lässt sich auf 
 - **Teilen** (Symbol oben rechts): App-Link per Teilen-Menü des iPhones, Link kopieren oder QR-Code. Optional mit Paragrafenauswahl: `…/lernapp/#BDG:4,10,43a`.
 
 ## Punkte pro Frage (immer 4 Aussagen, 0 bis 4 richtig möglich)
-- Je Aussage +1 Punkt (richtige Aussage angekreuzt oder falsche nicht angekreuzt), 0 Punkte (richtige Aussage ausgelassen), −1 Punkt (falsche Aussage angekreuzt). Je Frage mindestens 0, höchstens 4.
+- Je Aussage +1 Punkt (passend gesetzt), 0 Punkte (ausgelassen), −1 Punkt (falsch gesetzt).
 - Pro Frage mindestens 0, höchstens 4 Punkte. Anzeige bei der Frage nur als Punktezahl, in der Auswertung Prozent, Punktezahl mit Höchstpunktzahl und Note.
 - „Sicher“ gilt eine Frage bei 4 Punkten (letztes Ergebnis).
 
 ## Inhalt
 - `index.html` – App (Oberfläche, Logik). `lexi.js` und `lexi.css` – Maskottchen Lexi, Sprechblasen, Tutorial- und Einstellungs-Gestaltung. `legal.js` – Rechtstexte. `sw.js` – Offline-Cache (Netz zuerst, sonst Cache). `manifest.webmanifest`, Icons.
 - `daten/news.json` – Neuigkeiten je Gesetz (geänderte Paragrafen aus den Bundesgesetzblättern im RIS, von Hand zusammengefasst, Stand im Feld `stand`). `LICENSE`, `robots.txt` – Nutzungsvorbehalt (Alle Rechte vorbehalten, KI-Crawler gesperrt).
-- `daten/bdg.json` – BDG 1979, §§ 4, 10, 11, 20, 38, 39, 43, 43a, 44, 46, 49, 53, 56, 65, 76, 94, 112, 131 (Gesetzestext aus dem RIS, 115 Fragen im Pool; Fragen und Skriptum-Auswahl: tools/skriptum_fragen.json).
+- `daten/bdg.json` – BDG 1979 samt Haftung (AHG, Regress, OHG, PolBEG): 60 Themen, 295 Fragen in drei Stufen (Gesetzestext aus dem RIS; Fragen und Skriptum-Auswahl: tools/skriptum_fragen.json).
 - `tools/fetch_ris.py` – holt die Gesetzestexte aus dem RIS. `tools/fragen_bdg.py` – Fragen (Quelltext). `tools/build_data.py` baut daraus die JSON-Datei (Abrufdatum kommt aus `meta.json`). `tools/make_icons.py` – Icons.
 - `vendor/qrcode.js` – QR-Generator „qrcode-generator“ von Kazuhiko Arase (MIT-Lizenz, Text in `vendor/qrcode.LICENSE`), lokal eingebunden, damit die App ohne Fremdserver läuft.
 - `BACKLOG.md` – Änderungswünsche und Stand der Umsetzung.

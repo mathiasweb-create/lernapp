@@ -199,6 +199,16 @@ pre.law{white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-serif,Georgi
 .cp{flex:none;border:0;border-radius:10px;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px;padding:0 14px}
 .cp.done{background:var(--ok-bg);color:var(--ok)}
 .stack2{display:grid;gap:8px}
+.bkta{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:12px/1.35 ui-monospace,Menlo,monospace;padding:10px;resize:vertical;word-break:break-all;margin-top:10px}
+.bkbox{margin-bottom:12px}
+.bkbox h3{font-size:15px;margin:0 0 4px}
+.bkbox .mute{font-size:12.5px;margin-bottom:8px}
+.bkrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bkrow .btn{width:auto;flex:1;min-width:120px;padding:11px}
+.bkwarn{background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.bkerr{color:var(--bad);font-size:13px;margin-top:6px}
+#bkin{font-size:16px}
+.bkfile{display:block;margin-top:8px;font-size:13px}
 .tip{display:flex;gap:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--mute);margin-top:12px}
 .tip b{color:var(--ink)}
 .qr{display:grid;justify-items:center;gap:8px;margin-top:12px;padding:14px;background:#fff;border-radius:14px;border:1px solid var(--line)}
@@ -270,6 +280,39 @@ const store = {
     catch(e){ if(!store._warned){ store._warned = true; setTimeout(() => toast('Speichern nicht möglich (privater Modus?). Dein Fortschritt geht beim Schließen verloren.'), 300); } return false; } }
 };
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+/* ---------- Sicherung (Wunsch 57): Lernstand als Textcode sichern und laden ---------- */
+const BK_TYPES = {'rt.law':'string','rt.onlyOpen':'boolean','rt.hist2':'object','rt.stacks':'array','rt.klausur':'array','rt.grades':'array','rt.flags':'array','rt.set':'object','rt.lv':'array','rt.mode':'string','rt.cards':'object'};   // nur Lernstand und Einstellungen; Gerätemerker (rt.a2hs, rt.tour, rt.seen, rt.bk) bleiben auf dem Gerät
+const bkType = k => BK_TYPES[k] || (/^rt\.(sel|open)\.[A-Za-z]{1,10}$/.test(k || '') ? 'array' : '');
+const bkKey = k => !!bkType(k);
+function bkValid(k, v){
+  if(typeof v !== 'string') return false;
+  try{ const x = JSON.parse(v), t = Array.isArray(x) ? 'array' : x === null ? 'null' : typeof x; return t === bkType(k); }catch(e){ return false; }
+}
+function bkMake(){
+  const d = {};
+  for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); const v = localStorage.getItem(k); if(bkKey(k) && bkValid(k, v)) d[k] = v; }
+  const j = JSON.stringify({app:'lexcoach', v:1, t:Date.now(), d});
+  return 'LEXCOACH1:' + btoa(unescape(encodeURIComponent(j))) + ':ENDE';
+}
+function bkRead(txt){
+  const m = /LEXCOACH1:([A-Za-z0-9+\/=\s]+):ENDE/.exec(txt || '');
+  if(!m) throw new Error('format');
+  const j = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g, '')))));
+  if(!j || j.app !== 'lexcoach' || !j.d || typeof j.d !== 'object' || j.v !== 1 || !Number.isFinite(j.t)) throw new Error('app');
+  const keys = Object.keys(j.d).filter(bkKey);
+  if(!keys.length || !keys.every(k => bkValid(k, j.d[k]))) throw new Error('daten');
+  return j;
+}
+function bkForget(){ S.bkpend = null; const a = $('#bkask'), e = $('#bkerr'); if(a) a.hidden = true; if(e) e.textContent = ''; }   // neuer Text: alte Bestätigung verwerfen
+function bkDone(msg){ store.set('rt.bk', Date.now()); const l = $('#bklast'); if(l) l.textContent = 'Letzte Sicherung: ' + bkDate(Date.now()); toast(msg); }
+const bkDate = t => new Date(t).toLocaleDateString('de-AT', {day:'2-digit', month:'2-digit', year:'numeric'});
+function bkSummary(j){
+  let n = 0, k = 0, c = 0;
+  try{ c = Object.keys(JSON.parse(j.d['rt.cards'] || '{}')).length; }catch(e){}
+  try{ n = Object.keys(JSON.parse(j.d['rt.hist2'] || '{}')).length; }catch(e){}
+  try{ k = (JSON.parse(j.d['rt.klausur'] || '[]') || []).length; }catch(e){}
+  return `Sicherung vom ${bkDate(j.t)}: ${n} Fragen mit Fortschritt, ${c} Karteikarten bewertet, ${k} Klausur-Ergebnis${k === 1 ? '' : 'se'} in der Historie.`;
+}
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2200); }
 const punkte = n => n + (n===1 ? ' Punkt' : ' Punkte');
 const IC = {
@@ -314,7 +357,6 @@ async function loadChangelog(){
   catch(e){ CL = []; }
 }
 let KARTEN = [], REFK = {};
-const CARDS_ON = (() => { try{ const q = new URLSearchParams(location.search).get('karten'); if(q === '1') store.set('rt.karten', true); else if(q === '0') store.set('rt.karten', false); }catch(e){} return !!store.get('rt.karten', false); })();   // Karteikarten bleiben versteckt, bis ?karten=1 geöffnet wurde
 async function loadCards(){
   try{
     const [a, b] = await Promise.all([fetch('daten/karten_bdg.json'), fetch('daten/verweise_kurz.json')]);
@@ -394,7 +436,7 @@ const isStandalone = () => !!(navigator.standalone || (window.matchMedia && matc
 
 /* ================= Zustand ================= */
 const S = {view:'start', law:(() => { const l = store.get('rt.law','BDG'); return LAWS.some(x => x.id === l && x.ready) ? l : 'BDG'; })(), data:null, sel:new Set(), open:new Set(), onlyOpen:store.get('rt.onlyOpen',false), q:'', run:null, sheet:null, histAll:false,
-  set:'menu', prev:'start', gdraft:[], gerr:'', klOpen:false, mehr:false, flt:'Alle', pop:null, tour:null, msg:0, hm:'normal', hop:false, lastSay:0, runBackup:null, mode:(CARDS_ON && store.get('rt.mode','mc') === 'k') ? 'k' : 'mc', cr:null};
+  set:'menu', prev:'start', gdraft:[], gerr:'', klOpen:false, mehr:false, flt:'Alle', pop:null, tour:null, msg:0, hm:'normal', hop:false, lastSay:0, runBackup:null, mode:store.get('rt.mode','mc') === 'k' ? 'k' : 'mc', cr:null};
 const hist   = () => store.get('rt.hist2', {});
 const stacks = () => store.get('rt.stacks', []).filter(s => s && typeof s.id === 'string' && typeof s.name === 'string' && Array.isArray(s.paras));
 const flags  = () => store.get('rt.flags', []);
@@ -465,10 +507,10 @@ function renderStart(){
 /* ---------- Lernen ---------- */
 function tile(p, cc){
   const on = S.sel.has(p.n);
-  return `<button class="tile ${on?'sel':''}" data-act="tog" data-p="${esc(p.n)}" style="--cc:var(${cc})" aria-pressed="${on}"><span class="ck">✓</span><b>${esc(p.label)}</b><span class="tt">${esc(p.title)}</span><span class="qn">${CARDS_ON && S.mode === 'k' ? kcount(p.n) + ' Karten' : (nq => nq + ' ' + (nq === 1 ? "Frage" : "Fragen"))(p.q.filter(visibleQ).length)}</span></button>`;
+  return `<button class="tile ${on?'sel':''}" data-act="tog" data-p="${esc(p.n)}" style="--cc:var(${cc})" aria-pressed="${on}"><span class="ck">✓</span><b>${esc(p.label)}</b><span class="tt">${esc(p.title)}</span><span class="qn">${S.mode === 'k' ? kcount(p.n) + ' Karten' : (nq => nq + ' ' + (nq === 1 ? "Frage" : "Fragen"))(p.q.filter(visibleQ).length)}</span></button>`;
 }
 function homeDock(){
-  const kmode = CARDS_ON && S.mode === 'k';
+  const kmode = S.mode === 'k';
   const raw = kmode ? cardPool().length : buildPool().length, n = effPool(raw);
   const btn = kmode
     ? `<button class="btn kc" data-act="kstart" ${n?'':'disabled'}>${n ? 'Karten starten · '+n+' Karten'+(raw>n ? ' (von '+raw+')' : '') : (S.sel.size ? 'Keine Karten für diese Auswahl' : 'Paragrafen wählen')}</button>`
@@ -476,7 +518,7 @@ function homeDock(){
   setDock(`<div class="startbar">${btn}</div>${tabbar()}`);
 }
 function limBox(){
-  const kmode = CARDS_ON && S.mode === 'k', raw = kmode ? cardPool().length : buildPool().length;
+  const kmode = S.mode === 'k', raw = kmode ? cardPool().length : buildPool().length;
   if(raw < 6) return '';
   const mn = 5, val = SET.lim ? Math.min(SET.lim, raw) : raw, u = kmode ? 'Karten' : 'Fragen';
   return `<div class="limbox"><div class="limhead"><span class="sl" style="margin:0">Pro Durchlauf</span><b id="limv" aria-live="polite">${val >= raw ? 'Alle (' + raw + ')' : val + ' von ' + raw}</b></div><input type="range" class="rng" id="lim" min="${mn}" max="${raw}" step="1" value="${val}" aria-label="${u} pro Durchlauf"><div class="tk"><span>${mn}</span><span>Alle</span></div></div>`;
@@ -633,19 +675,17 @@ function maybeSay(prob){
 
 /* ---------- Karteikarten (Wunsch 41) ---------- */
 const LVN = {1:'leicht', 2:'mittel', 3:'schwer'};
-const cardBoxes = () => store.get('rt.cards', {});
+const cardBoxes = () => { const o = store.get('rt.cards', {}), r = {}; Object.keys(o).forEach(k => { if(o[k] === 1 || o[k] === 2 || o[k] === 3) r[k] = o[k]; }); return r; };   // nur Fach 1 bis 3 (die Werte können aus einer geladenen Sicherung stammen)
 const cardLv = () => { const a = store.get('rt.lv', [1,2]); return new Set(Array.isArray(a) && a.length ? a.filter(n => n === 1 || n === 2 || n === 3) : [1,2]); };   // Stufen gelten für Fragen und Karten
 const visibleQ = q => cardLv().has(q.lv || 2);
-const kcount = n => KARTEN.filter(c => c.n === n).length;
+const kcount = n => { const lv = cardLv(); return KARTEN.filter(c => c.n === n && lv.has(c.lv)).length; };
 function cardPool(){
   const lv = cardLv(), B = cardBoxes();
   return KARTEN.filter(c => S.sel.has(c.n) && lv.has(c.lv) && (!S.onlyOpen || (B[c.id] || 1) < 3));
 }
 function modeBar(){
-  const k = CARDS_ON, m = k && S.mode === 'k' ? 'k' : 'mc', lv = cardLv();
-  return `<div class="modebar"><div class="sec"><span>Modus</span></div><div class="mseg"><button class="${m==='mc'?'on':''}" data-act="mode" data-m="mc" aria-pressed="${m==='mc'}">Multiple Choice<small>4 Aussagen</small></button>${k
-    ? `<button class="kb ${m==='k'?'on':''}" data-act="mode" data-m="k" aria-pressed="${m==='k'}">Karteikarten<small>Umdrehen</small></button>`
-    : `<button class="soon" data-act="mode-soon" aria-disabled="true">Karteikarten<small>Umdrehen</small><span class="bd">Bald</span></button>`}</div>
+  const m = S.mode === 'k' ? 'k' : 'mc', lv = cardLv();
+  return `<div class="modebar"><div class="sec"><span>Modus</span></div><div class="mseg"><button class="${m==='mc'?'on':''}" data-act="mode" data-m="mc" aria-pressed="${m==='mc'}">Multiple Choice<small>4 Aussagen</small></button><button class="kb ${m==='k'?'on':''}" data-act="mode" data-m="k" aria-pressed="${m==='k'}">Karteikarten<small>Umdrehen</small></button></div>
     <div class="sec" style="margin-top:6px"><span>Schwierigkeit</span></div><div class="klvs" role="group" aria-label="Schwierigkeit">${[1,2,3].map(n => `<button class="${lv.has(n)?'on':''}" data-act="klv" data-l="${n}" aria-pressed="${lv.has(n)}">${LVN[n]}</button>`).join('')}</div></div>`;
 }
 function startCards(){
@@ -779,6 +819,7 @@ function renderSettingsView(){
       + row('tour', '?', 'Tutorial', 'Kurze Tour noch einmal ansehen')
       + row('help', '?', 'Hilfe', 'Begriffe kurz erklärt, mit Suche').replace('data-act="set-open" data-s="help"', 'data-act="help"')
       + (CL.length ? row('chg', '↻', 'Change-log', 'Was sich zuletzt geändert hat') : '')
+      + row('backup', '⇅', 'Sicherung', store.get('rt.bk', 0) ? 'Letzte Sicherung: ' + bkDate(store.get('rt.bk', 0)) : 'Lernstand sichern und laden')
       + row('legal', '§', 'Rechtliches', 'Impressum · Datenschutz · Nutzung · Lizenzen')
       + '<p class="hint" style="margin-top:10px">Alle Einstellungen gelten nur auf diesem Gerät.</p>';
   } else if(S.set === 'grades'){
@@ -809,6 +850,22 @@ function renderSettingsView(){
     h = back('Einstellungen') + `<div class="top"><h1>Zum Home-Bildschirm</h1></div><div class="rbox" style="margin-top:6px">${LX.svg('happy')}</div>
       <div class="card"><b style="font-size:14px">Status</b><div class="mute" style="font-size:13px;margin-bottom:6px">${isStandalone() ? 'Als App installiert.' : 'Im Browser geöffnet. Nach dem Hinzufügen steht hier „Als App installiert“.'}</div>${stepsHtml()}</div>
       <p class="hint" style="margin-top:10px">Wird empfohlen, du Fuchs.</p>`;
+  } else if(S.set === 'backup'){
+    const last = store.get('rt.bk', 0);
+    h = back('Einstellungen') + `<div class="top"><h1>Sicherung</h1></div>
+      <p class="hint" style="margin:0 0 12px">Dein Lernstand liegt nur auf diesem Gerät. Mit einer Sicherung nimmst du ihn auf ein neues Gerät mit, auch zwischen Safari und der Home-Bildschirm-App.</p>
+      <div class="card bkbox"><h3>Sicherung erstellen</h3><div class="mute" id="bklast">${last ? 'Letzte Sicherung: ' + bkDate(last) : 'Noch keine Sicherung erstellt.'}</div>
+        <button class="btn" data-act="bk-make">Sicherung erstellen</button>
+        <div id="bkres" hidden><textarea class="bkta" id="bkout" readonly aria-label="Sicherungstext"></textarea>
+          <div class="bkrow"><button class="btn alt" data-act="bk-copy">Text kopieren</button><button class="btn alt" id="bkshare" data-act="bk-share" hidden>Teilen</button></div>
+          <p class="hint">Füge den Text in eine Notiz oder Nachricht an dich selbst ein, oder teile ihn.</p></div></div>
+      <div class="card bkbox"><h3>Sicherung laden</h3><div class="mute">Text einfügen oder Datei wählen.</div>
+        <textarea class="bkta" id="bkin" placeholder="Sicherungstext hier einfügen" aria-label="Sicherungstext einfügen"></textarea>
+        <label class="bkfile">Oder Datei wählen: <input type="file" id="bkfile" accept=".txt,text/plain"></label>
+        <div class="bkerr" id="bkerr" role="alert"></div>
+        <div class="bkrow"><button class="btn alt" data-act="bk-ask">Laden</button></div>
+        <div class="bkwarn" id="bkask" hidden><b id="bksum"></b><br>Das ersetzt deinen jetzigen Lernstand auf diesem Gerät. Fortfahren?
+          <div class="bkrow"><button class="btn" data-act="bk-yes">Ja, ersetzen</button><button class="btn alt" data-act="bk-no">Abbrechen</button></div></div></div>`;
   } else if(S.set === 'legal'){
     h = back('Einstellungen') + `<div class="top"><h1>Rechtliches</h1></div><div style="margin-top:10px">${['imp','dsv','nut','lic'].filter(k => LEGAL[k]).map(k => row(k, esc(LEGAL[k].ic), esc(LEGAL[k].t), esc(LEGAL[k].sub))).join('')}</div>`;
   } else if(LEGAL[S.set]){
@@ -824,7 +881,7 @@ function stepsHtml(){
 }
 const TOUR = [
   {t:'Gesetz wählen', x:'Hier suchst du dir das Gesetz aus. Weitere Gesetze kommen nach und nach dazu.', s:'#app .lawcard'},
-  {t:'Paragrafen wählen', x:'Tippe ganze Themen oder einzelne Paragrafen an. Unten startest du dann mit „Start“.', s:'#app .grp'},
+  {t:'Paragrafen wählen', x:'Tippe ganze Themen oder einzelne Paragrafen an. Darunter wählst du Multiple Choice oder Karteikarten, ganz unten geht es los.', s:'#app .grp'},
   {t:'Fragen beantworten', x:'Setze bei jeder Aussage einen Haken bei „Richtig“ oder „Falsch“. Nach „Prüfen“ siehst du, was gestimmt hat, mit Erklärung.', s:'#app .st'},
   {t:'Ergebnis und Note', x:'Am Ende siehst du Punkte, Prozent und Note. Lexi freut sich mit dir.', s:'#app .ring'},
   {t:'Klausuren', x:'Speichere eine Auswahl als Klausur. Mit „Start“ legst du sie später mit einem Tippen los.', s:'#app .stack, #app .emp'},
@@ -977,7 +1034,7 @@ function closeSheetSilently(){ S.sheet = null; const r = $('#sheet'); if(r) r.in
 
 /* ================= Aktionen (Event-Delegation) ================= */
 const ACT = {
-  mode(b){ S.mode = b.dataset.m === 'k' && CARDS_ON ? 'k' : 'mc'; store.set('rt.mode', S.mode); render(true); },
+  mode(b){ S.mode = b.dataset.m === 'k' ? 'k' : 'mc'; store.set('rt.mode', S.mode); render(true); },
   klv(b){ const lv = cardLv(), n = +b.dataset.l; if(lv.has(n)){ if(lv.size > 1) lv.delete(n); } else lv.add(n); store.set('rt.lv', [...lv].sort()); render(true); },
   kstart(){ startCards(); },
   kagain(){ if(!cardPool().length){ toast('Keine offenen Karten'); S.view = 'home'; render(); return; } startCards(); },
@@ -986,7 +1043,6 @@ const ACT = {
   kno(){ rateCard(false); },
   kquit(){ S.view = (S.cr && S.cr.i > 0) ? 'cardsdone' : 'home'; render(); },
   ref2(b, e){ e.stopPropagation(); const info = refInfo(b.dataset.l, b.dataset.n, b.dataset.a || undefined); if(!info) return; const rc = b.getBoundingClientRect(); openSheet({kind:'ref', info, rect:{top:rc.top, bottom:rc.bottom}}, '#sheet .sm'); },
-  'mode-soon'(){ toast('Karteikarten kommen bald. Bis dahin: Multiple Choice.'); },
   tab(b){ S.view = b.dataset.v; render(); },
   'to-start'(){ S.view = 'start'; render(); },
   'law-open'(){ S.view = 'home'; render(); },
@@ -1026,6 +1082,26 @@ const ACT = {
     if(S.set === 'menu'){ S.view = S.prev === 'settings' ? 'start' : S.prev; }
     else S.set = ['imp','dsv','nut','lic'].includes(S.set) ? 'legal' : 'menu';
     S.gerr = ''; render();
+  },
+  'bk-make'(){ const c = bkMake(); $('#bkout').value = c; $('#bkres').hidden = false; const sh = $('#bkshare'); if(sh) sh.hidden = !navigator.share; },
+  'bk-copy'(){
+    const o = $('#bkout'), alt = () => { o.focus(); o.select(); let ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(ok) bkDone('Kopiert'); else toast('Bitte den Text lange antippen und kopieren.'); };
+    if(navigator.clipboard) navigator.clipboard.writeText(o.value).then(() => bkDone('Kopiert'), alt); else alt();
+  },
+  'bk-share'(){
+    const c = $('#bkout').value, f = new File([c], 'lexcoach-sicherung.txt', {type:'text/plain'});
+    const d = navigator.canShare && navigator.canShare({files:[f]}) ? {files:[f], title:'LexCoach Sicherung'} : {text:c, title:'LexCoach Sicherung'};
+    navigator.share(d).then(() => bkDone('Geteilt'), e => { if(!e || e.name !== 'AbortError') toast('Teilen nicht möglich. Bitte den Text kopieren.'); });
+  },
+  'bk-ask'(){ const err = $('#bkerr'); err.textContent = ''; $('#bkask').hidden = true; try{ const j = bkRead($('#bkin').value); S.bkpend = j; $('#bksum').textContent = bkSummary(j); $('#bkask').hidden = false; }catch(e){ S.bkpend = null; err.textContent = 'Das ist keine gültige LexCoach-Sicherung. Bitte den ganzen Text einfügen, von LEXCOACH1: bis :ENDE.'; } },
+  'bk-no'(){ S.bkpend = null; $('#bkask').hidden = true; },
+  'bk-yes'(){
+    const j = S.bkpend; if(!j) return;
+    const old = {}; for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if(bkKey(k)) old[k] = localStorage.getItem(k); }
+    const put = d => { Object.keys(localStorage).filter(bkKey).forEach(k => localStorage.removeItem(k)); Object.keys(d).filter(bkKey).forEach(k => localStorage.setItem(k, d[k])); };
+    try{ put(j.d); }catch(e){ let back = true; try{ put(old); }catch(e2){ back = false; } toast(back ? 'Laden nicht möglich, dein bisheriger Stand bleibt.' : 'Laden fehlgeschlagen. Bitte die Sicherung erneut laden.'); return; }   // z. B. Speicher voll: alten Stand zurückholen
+    try{ sessionStorage.setItem('bkdone', '1'); }catch(e){}
+    location.reload();
   },
   'set-ord'(b){ saveSet({ord:b.dataset.v}); render(true); },
   'set-theme'(b){ saveSet({theme:b.dataset.v}); render(true); },
@@ -1080,7 +1156,7 @@ const ACT = {
   home(){ S.view = 'home'; render(); },
   retry(){ const ids = new Set(S.run.res.filter(x => x.pts < 4).map(x => x.id)); const pool = []; S.data.paragrafen.forEach(p => p.q.forEach(q => { if(ids.has(q.id)) pool.push({q, p}); })); startRun(pool, null, SET.ord === 'para'); },
   flags(){ const txt = 'Gemeldete Fragen (LexCoach): ' + flags().join(', '); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Kopiert'), () => prompt('Bitte kopieren:', txt)); },
-  reset(){ if(confirm('Gesamten Lernfortschritt auf diesem Gerät löschen?')){ store.set('rt.hist2', {}); render(true); toast('Fortschritt zurückgesetzt'); } }
+  reset(){ if(confirm('Gesamten Lernfortschritt (Fragen und Karteikarten) auf diesem Gerät löschen?')){ store.set('rt.hist2', {}); store.set('rt.cards', {}); render(true); toast('Fortschritt zurückgesetzt'); } }
 };
 let last = {act:'', t:-1000};
 const NAV = ['kstart','kyes','kno','kquit','kagain','check','next','start','retry','quit','stk-save','stk-load','stk-start','home','tour-next','tour-start','a2-yes','a2-later','a2-done'];
@@ -1092,11 +1168,16 @@ document.addEventListener('click', e => {
   if(NAV.includes(a)) last = {act:a, t};
   const f = ACT[b.dataset.act]; if(f){ f(b, e); }
 });
+document.addEventListener('change', e => {
+  const t = e.target;
+  if(t.id === 'bkfile' && t.files && t.files[0]){ const r = new FileReader(); r.onload = () => { const a = $('#bkin'); if(a) a.value = String(r.result || ''); bkForget(); }; r.readAsText(t.files[0]); }
+});
 document.addEventListener('input', e => {
   const t = e.target;
+  if(t.id === 'bkin'){ bkForget(); return; }
   if(t.id === 'hq' && S.sheet && S.sheet.kind === 'help'){ S.sheet.q = t.value; const l = $('#hl'); if(l) l.innerHTML = helpList(t.value); return; }
   if(S.view === 'settings' && S.set === 'grades' && t.dataset && t.dataset.gi !== undefined){ S.gdraft[+t.dataset.gi] = t.value; const g = $('#g5'); if(g) g.textContent = 'unter ' + (S.gdraft[3] || '…') + ' %'; }
-  if(t.id === 'lim' && S.view === 'home'){ const raw = (CARDS_ON && S.mode === 'k') ? cardPool().length : buildPool().length, v = +t.value; saveSet({lim: v >= raw ? 0 : v}); const l = $('#limv'); if(l) l.textContent = v >= raw ? 'Alle (' + raw + ')' : v + ' von ' + raw; homeDock(); }
+  if(t.id === 'lim' && S.view === 'home'){ const raw = (S.mode === 'k') ? cardPool().length : buildPool().length, v = +t.value; saveSet({lim: v >= raw ? 0 : v}); const l = $('#limv'); if(l) l.textContent = v >= raw ? 'Alle (' + raw + ')' : v + ' von ' + raw; homeDock(); }
 });
 document.addEventListener('keydown', e => {
   if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.classList && e.target.classList.contains('ref')){ e.preventDefault(); e.target.click(); return; }
@@ -1128,6 +1209,7 @@ window.addEventListener('resize', () => { if(typeof S.tour === 'number') placeTo
   if(!isStandalone() && !store.get('rt.a2hs', false)) S.pop = 'ask'; else afterPop();
   if(CL.length && store.get('rt.seen', 0) < clLatest()){ if(S.pop || S.tour !== null) store.set('rt.seen', clLatest()); else S.pop = 'log'; }   // neue Nutzer (Hinweis/Tutorial) sehen kein Change-log
   render();
+  try{ if(sessionStorage.getItem('bkdone')){ sessionStorage.removeItem('bkdone'); setTimeout(() => toast('Sicherung geladen'), 400); } }catch(e){}
 })();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').catch(() => {});
