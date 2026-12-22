@@ -21,7 +21,7 @@
 .hero .mb{border:0;background:none;padding:0;flex:none;line-height:0;width:112px}
 .hero .bub{flex:0 1 auto;max-width:calc(100% - 128px);font-size:13.5px}
 .hero{gap:34px}
-.lmini{display:block;line-height:0;flex:none}.lmini svg{width:42px;height:auto}
+.lmini{display:block;line-height:0;flex:none}.lmini svg{width:42px;height:auto}.lmini .fein{display:none}
 svg.m{display:block;overflow:visible;transform-origin:50% 95%}
 .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}.eye.r{animation-delay:.04s}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
