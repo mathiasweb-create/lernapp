@@ -1,5 +1,45 @@
 [
  {
+  "v": 12,
+  "s": "3.0",
+  "n": "Karteikarten",
+  "d": "22.12.2026",
+  "t": [
+   {
+    "h": "Karteikarten für alle",
+    "x": "208 Karten zum Umdrehen: Wähle auf „Lernen“ den Modus „Karteikarten“."
+   },
+   {
+    "h": "Lernen in drei Fächern",
+    "x": "Gewusste Karten steigen auf, nicht gewusste kommen öfter dran."
+   },
+   {
+    "h": "Sicherung deines Lernstands",
+    "x": "Unter Einstellungen › Sicherung nimmst du deinen Stand auf ein anderes Gerät mit."
+   },
+   {
+    "h": "Klarere Rechtstexte",
+    "x": "Impressum, Datenschutz und Nutzung sind genauer und verständlicher."
+   }
+  ]
+ },
+ {
+  "v": 11,
+  "s": "2.9",
+  "n": "Hilfe nur in Fragen",
+  "d": "27.11.2026",
+  "t": [
+   {
+    "h": "Hilfe-Knopf nur in den Fragen",
+    "x": "Das „?“ erscheint nur noch, während du Fragen beantwortest."
+   },
+   {
+    "h": "Hilfe in den Einstellungen",
+    "x": "Die Hilfe mit Suche findest du jetzt auch unter Einstellungen › Hilfe."
+   }
+  ]
+ },
+ {
   "v": 10,
   "s": "2.8",
   "n": "Aufgeräumte Antworten",
