@@ -1,0 +1,156 @@
+/* Design-Feinschliff (Wunsch 63), lädt nach den Stilen in index.html und nach lexi.css. © 2026 Mathias Blanck. Alle Rechte vorbehalten. */
+:root{--r1:10px;--r2:14px;--r3:20px;--t:.16s;--ease:cubic-bezier(.2,.8,.2,1)}
+/* Schrift: Abschnittstitel in normaler Schreibweise statt gesperrter Großbuchstaben */
+h1{font-size:26px;letter-spacing:-.025em;line-height:1.15}
+.sec{margin:26px 0 10px;font-size:15px;font-weight:700;text-transform:none;letter-spacing:-.005em;color:var(--ink)}
+.sec .n{font-weight:500;color:var(--mute)}
+.top+.mute{font-size:13.5px;letter-spacing:-.015em}
+.note{font-size:13px;line-height:1.5}
+/* Einheitliche Kanten und Tippflächen */
+.card,.stack,.up,.swr,.kpi,.score{border-radius:var(--r2)}
+.ibtn{width:44px;height:44px;border-color:transparent;background:transparent;color:var(--ink)}
+.right{gap:0;margin-right:-10px}.lmini{margin-right:8px}
+.ibtn svg{width:22px;height:22px}
+.mini button{border:0;background:var(--soft);color:var(--acc);border-radius:var(--r1);padding:0 14px;min-height:36px;position:relative}
+.mini button::after,.sm::after{content:"";position:absolute;inset:-4px 0}
+.sm{position:relative;min-height:38px;padding:0 14px;font-size:14px}
+.sm.del{padding:0 10px;font-weight:600;color:var(--mute)}
+.sm.del:active{color:var(--bad)}
+.btn{border-radius:var(--r2);min-height:50px;font-size:16px}
+/* Druckgefühl: jeder Knopf gibt kurz nach */
+.btn,.sm,.pill,.chip,.tile,.setrow,.klvs button,.mseg button,.lawbtn,.mini button{transition:transform var(--t) var(--ease),background-color var(--t),border-color var(--t),color var(--t)}
+.btn:active:not([disabled]),.sm:active,.tile:active,.mseg button:active,.klvs button:active{transform:scale(.975)}
+.setrow:active,.lawbtn:active{opacity:.7}
+/* Untere Leiste: Inhalt läuft weich aus statt hart abgeschnitten */
+.dock:has(.startbar){background:none;pointer-events:none}.dock .in>*{pointer-events:auto}
+.startbar{padding:22px 18px 10px;background:linear-gradient(to bottom,transparent,var(--bg) 22px)}
+.dock:has(.startbar) .startbar{pointer-events:none}.startbar .btn{pointer-events:auto}
+.tabbar button{font-size:11px;gap:2px}.tabbar button svg{width:22px;height:22px}
+.tabbar button.on svg{fill:var(--soft)}
+/* Startseite */
+.lawcard{padding:0;overflow:hidden}
+.lawbtn{padding:15px 16px 14px;flex-wrap:wrap;gap:0 10px}
+.lawbtn>span:first-child{flex:1}
+.lawbtn b{font-size:19px;letter-spacing:-.015em}.lawbtn .mute{font-size:13.5px}
+.lawbtn .go{font-size:15px;background:var(--acc);color:var(--on);border-radius:var(--r1);padding:9px 16px;letter-spacing:0}
+.lprog{flex-basis:100%;display:grid;gap:6px;margin-top:13px;font-size:12.5px;color:var(--mute)}
+.lprog .track{height:7px}
+.soonrow{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.lawsoon{margin:0;padding:11px 16px;display:flex;justify-content:space-between;align-items:baseline;opacity:1;border:1px dashed var(--mute);color:var(--mute)}
+.lawsoon b{font-size:15px}
+.newsbox{padding:2px 16px!important}
+.newsl.c,.newsl.c:first-child,.newsl.c:last-child{padding:12px 0}
+.newsl.c .nt{font-size:14.5px}.newsl.c .dl{font-size:12px;font-variant-numeric:tabular-nums}.newsl.c .ns{font-size:13px;margin:2px 0 0}
+/* Lernen */
+.pills{margin:14px 0 0}.pill{min-height:40px;padding:0 15px;font-size:14px}
+.pill[disabled]{opacity:1;border:1px dashed var(--mute)}.pill small{opacity:1}
+.search{height:46px;border-radius:var(--r2);padding:0 14px}
+.grp{border-width:1px;border-radius:var(--r2);margin-bottom:8px}
+.gt b{font-size:15.5px}.gt span{font-size:13px;margin-top:1px}
+.tri{width:26px;height:26px;border-width:1.5px;border-color:var(--mute)}
+.cnt{background:none;padding:0;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}.cnt.on{background:none;color:var(--ink)}
+.gb{padding:2px 12px 12px}
+.tile{border-width:1px;border-radius:var(--r1);padding:10px 12px;display:flex;flex-direction:column}
+.tile b{font-size:15.5px;letter-spacing:-.01em}
+.tile .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.3;hyphens:auto;overflow-wrap:anywhere}
+.tile .qn{font-size:12px;margin-top:auto;padding-top:6px}
+.mseg{gap:0;background:var(--soft);border-radius:var(--r2);padding:3px}
+.mseg button{border:0;background:none;border-radius:11px;padding:9px 8px;color:var(--mute)}
+.mseg button.on,.mseg .kb.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.mseg button.on{color:var(--acc)}.mseg .kb.on{color:var(--kc)}
+.modebar:has(.kb.on) .mseg{background:var(--kc-soft)}
+.klvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:0}
+.klvs button{border-width:1px;border-radius:var(--r1);min-height:42px;font-size:14px}
+.klvs button.on::before{content:"✓";margin-right:6px;font-weight:800}
+.limbox{margin-top:24px}.limhead .sl{font-size:15px}.limhead b{font-variant-numeric:tabular-nums}
+.tk{font-size:12px}
+.quiet{font-size:14.5px;color:var(--ink);min-height:44px;gap:11px;padding:6px 0;margin-top:10px!important}
+.quiet .cb{width:24px;height:24px;border:1.5px solid var(--mute);border-radius:7px;display:inline-grid;place-items:center;font-size:14px;font-weight:800;color:var(--on);background:transparent;flex:none}
+.quiet .cb.on{background:var(--acc);border-color:var(--acc)}
+.fold{font-size:14.5px;color:var(--ink);min-height:46px;align-items:center}
+/* Klausuren */
+.stack{padding:13px 14px;gap:10px}.stack .sx b{font-size:16px}.stack small{font-size:13px;margin-top:1px}
+.sa{width:100%}.sa .sm.pri{flex:1}.sa .sm:not(.pri):not(.del){flex:1}
+#stk .save,.save .sm{min-height:44px}
+/* Statistik */
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:14px -18px 14px;padding:0 18px;scrollbar-width:none}.pills{scrollbar-width:none}
+.chips::-webkit-scrollbar,.pills::-webkit-scrollbar{display:none}
+.chip{flex:none;font-size:13.5px;min-height:38px;padding:0 15px}.chip[disabled]{opacity:1;border-style:dashed;border-color:var(--mute);background:none}
+.kpis{gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:14px 0}
+.kpi{border:0;border-radius:0;background:none;padding:0 8px}.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi b{font-size:26px;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}.kpi span{font-size:12.5px}
+.row{grid-template-columns:1fr auto;gap:6px 10px;margin:14px 0;font-size:14.5px}
+.row:first-child{margin-top:4px}.row:last-child{margin-bottom:4px}
+.row .t{grid-column:1;grid-row:1}.row .t .mute{font-size:12.5px;white-space:nowrap}
+.row .v{grid-column:2;grid-row:1;align-self:start}.row .track{grid-column:1/-1}
+.track{height:7px}
+/* Fragen */
+.meta{font-size:13.5px;font-variant-numeric:tabular-nums;min-height:44px}
+.bar{height:6px;margin:4px 0 12px}
+.bar i{transition:width .35s var(--ease)}
+.helpbtn.left{width:36px;height:36px;font-size:17px;font-weight:700;background:var(--soft);color:var(--acc);box-shadow:none;top:calc(env(safe-area-inset-top,0px) + 18px)}
+.helpbtn.left::after{content:"";position:absolute;inset:-4px}
+.qbox{border-width:0;border-radius:var(--r2);padding:14px 16px 15px}
+.qbox .lab{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+.qbox .lab b{display:none}
+.qbox h2{font-size:19px;line-height:1.32;margin:5px 0 0;letter-spacing:-.012em;text-wrap:pretty}
+.qstick .qbox{margin-bottom:10px}
+.shead{font-size:12px;font-weight:600;text-transform:none;padding-bottom:5px}
+.st{border-width:1px;border-radius:var(--r2);padding:10px 3px 10px 15px;margin-bottom:8px;flex-wrap:wrap;transition:background-color .2s,border-color .2s}
+.st .txt{font-size:15.5px;line-height:1.42;flex:1 1 0;text-wrap:pretty}
+.shead span,.st .cb{width:48px}.shead .sp{width:auto}
+.st .cb{height:44px}.st .cb i{width:25px;height:25px;border-radius:7px;font-size:15px;transition:background-color var(--t),border-color var(--t)}
+.st .cb[aria-pressed="true"] i{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.st .cb.sol i{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.st .cb.wrong i{background:transparent;border-color:var(--bad);color:var(--bad);opacity:1}
+.st .why{flex:0 0 calc(100% - 12px);margin:8px 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink)}
+@supports (color:color-mix(in srgb,red 50%,blue)){.st.ok .why{border-color:color-mix(in srgb,var(--ok) 28%,transparent)}.st.bad .why{border-color:color-mix(in srgb,var(--bad) 28%,transparent)}.st.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}.st.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent)}}
+/* Auswertung: Ring und Note als eine Aussage */
+.rescard{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px;margin-top:14px}
+.rescard .ring{margin:0;width:104px;height:104px;flex:none}.rescard .ring svg{width:104px;height:104px}
+.rescard .rn b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}.rescard .rn span{display:block;color:var(--mute);font-size:14.5px;margin-top:3px}
+.rescard .rn .g1{color:var(--ok)}.rescard .rn .g5{color:var(--bad)}
+/* Karteikarten: Karteikarte mit Kopflinie, füllt den Schirm */
+.kflip{min-height:max(320px,calc(100dvh - 290px));max-height:none}
+.kface{border-width:1px;border-top-width:1px;border-radius:var(--r3);padding:0 20px 18px;box-shadow:0 1px 2px var(--shadow),0 14px 28px -18px var(--shadow)}
+.klab{font-size:14px;letter-spacing:0;text-transform:none;align-items:center;min-height:52px;border-bottom:2px solid var(--kc);margin:0 -20px;padding:0 20px}
+.klv{background:none;color:var(--mute);padding:0;font-weight:500}
+.ktxt{font-size:21px;line-height:1.38;letter-spacing:-.012em;text-wrap:pretty}.kr .ktxt{font-size:18px;line-height:1.48}
+.khint,.ksrc{font-size:13px}.ksrc{border-top:0;padding:0;color:var(--ink)}
+.kbx span{border-radius:var(--r1);font-size:14px;padding:8px 12px}
+/* Einstellungen: eine Liste statt neun Kästen */
+.setlist{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;margin-bottom:14px}
+.setlist .setrow{border:0;border-radius:0;margin:0;background:none;padding:11px 14px;min-height:60px;position:relative}
+.setlist .setrow+.setrow::before{content:"";position:absolute;left:56px;right:0;top:0;border-top:1px solid var(--line)}
+.setrow .si{width:30px;height:30px;background:none;color:var(--acc)}.setrow .si svg{width:23px;height:23px}
+.setrow .sx b{font-size:15.5px;font-weight:600}.setrow .sx small{font-size:13px}
+.backb{min-height:44px;padding:0 10px 0 0;font-weight:600;font-size:16px}
+.seg{border-radius:var(--r2)}.seg button{border-radius:11px;min-height:40px;font-size:14px}
+.sl{font-size:15px;margin-top:22px}.hint{font-size:13px;line-height:1.45}
+/* Fenster */
+.sheet{border-radius:var(--r3) var(--r3) 0 0;animation:up .3s var(--ease)}@keyframes up{from{transform:translateY(40px);opacity:0}}
+.xbtn{width:44px;height:44px;background:var(--soft);color:var(--acc)}
+.cp{min-height:44px;font-size:14px}.tip{font-size:13.5px;line-height:1.45;border-radius:var(--r2)}
+.dlg{border-radius:var(--r3)}
+.dim{animation:dimin .2s}@keyframes dimin{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.sheet,.dim{animation:none}.btn,.sm,.tile,.mseg button,.klvs button,.kflip,.bar i{transition:none!important;transform:none}.kflip.back{transform:rotateY(180deg)}}
+html.rm .sheet,html.rm .dim{animation:none}html.rm :is(.btn,.sm,.tile,.mseg button,.klvs button,.bar i){transition:none!important;transform:none!important}
+@media(min-width:700px){#app{padding-top:28px}}
+/* Umschalter: gewählte Seite liegt in Hell und Dunkel sichtbar oben */
+:root{--seg:var(--soft);--segon:var(--card)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--seg:var(--card);--segon:#2A3B66}}
+:root[data-theme="dark"]{--seg:var(--card);--segon:#2A3B66}
+.mseg,.seg,.modebar:has(.kb.on) .mseg{background:var(--seg)}
+.mseg button.on,.mseg .kb.on,.seg button.on{background:var(--segon)}
+.meta>span{white-space:nowrap}
+.kpi{padding:0 4px}.kpi span{font-size:12px;white-space:nowrap;letter-spacing:-.01em}
+.row .t .mute{display:block;margin-top:1px}
+.pills{margin-left:-18px;margin-right:-18px;padding:0 18px}
+/* Petrol etwas tiefer, damit Schrift darauf gut lesbar ist (vorher 4,2:1) */
+:root{--kc:#0A756A;--c2:#0A756A}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--kc:#3CC9B8;--c2:#3CC9B8}:root:not([data-theme="light"]) .mseg button.on:not(.kb){color:#B4CAFF}}
+:root[data-theme="dark"]{--kc:#3CC9B8;--c2:#3CC9B8}:root[data-theme="dark"] .mseg button.on:not(.kb){color:#B4CAFF}
+.tri{position:relative}.tri::after{content:"";position:absolute;inset:-11px -8px}
+.tabbar{padding-top:3px;padding-bottom:calc(env(safe-area-inset-bottom) + 4px)}.tabbar button svg{width:21px;height:21px}.tabbar button{line-height:1.3}
+.tile .ck{font-size:11px;width:18px;height:18px}
+@media(max-width:380px){.meta{font-size:12px;gap:4px;letter-spacing:-.01em}.meta .lmini svg{width:30px}.meta>span:last-child{gap:5px!important}}

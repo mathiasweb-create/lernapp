@@ -5,7 +5,7 @@ import os, shutil, sys
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
-for f in ['lexi.js', 'lexi.css', 'legal.js']:
+for f in ['lexi.js', 'lexi.css', 'design.css', 'legal.js']:
     shutil.copy(os.path.join(SRC, f), OUT)
 for d in ['daten', 'fonts', 'vendor']:
     shutil.copytree(os.path.join(SRC, d), os.path.join(OUT, d), dirs_exist_ok=True)

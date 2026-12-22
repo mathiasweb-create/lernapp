@@ -253,6 +253,7 @@ pre.law{white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-serif,Georgi
 .lawsoon{margin-bottom:8px;opacity:.6;padding:12px 14px;border:1.5px dashed var(--mute);background:transparent;box-shadow:none}.lawsoon b{display:block;font-size:16px}.lawsoon .mute{font-size:13px}
 .emp{text-align:center;padding:14px 8px;color:var(--mute);font-size:13px}.emp svg{width:90px;height:auto;display:block;margin:0 auto 6px}
 </style>
+<link rel="stylesheet" href="design.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>
@@ -492,15 +493,15 @@ const lexEmpty = (mood, text) => `<div class="emp">${LX.svg(mood)}${text}</div>`
 
 /* ---------- Startseite ---------- */
 function renderStart(){
-  const d = S.data, nw = NEWS && NEWS[S.law], app = new Set(order());
+  const d = S.data, nw = NEWS && NEWS[S.law], app = new Set(order()), hs = hist(), safe = d.paragrafen.reduce((a,p) => a + p.q.filter(q => hs[q.id] && hs[q.id].last >= 4).length, 0);
   const greet = S.msg ? LX.SAYS[(S.msg-1) % LX.SAYS.length] : 'Hallo, ich bin Lexi! Welches Gesetz möchtest du heute üben?';
-  const ready = LAWS.filter(l => l.ready).map(l => `<div class="card lawcard" style="margin-bottom:8px"><button class="lawbtn" data-act="law-open" data-id="${l.id}"><span><b>${esc(l.label)}</b><span class="mute">${l.id === S.law ? d.paragrafen.length + ' Paragrafen · ' + totalQ() + ' Fragen' : esc(l.full)}</span></span><b class="go">Üben ›</b></button></div>`).join('');
+  const ready = LAWS.filter(l => l.ready).map(l => `<div class="card lawcard" style="margin-bottom:8px"><button class="lawbtn" data-act="law-open" data-id="${l.id}"><span><b>${esc(l.label)}</b><span class="mute">${l.id === S.law ? d.paragrafen.length + ' Paragrafen · ' + totalQ() + ' Fragen' : esc(l.full)}</span></span><b class="go">Üben</b>${l.id === S.law ? `<span class="lprog"><span class="track"><i style="width:${safe/totalQ()*100}%"></i></span><span>${safe} von ${totalQ()} Fragen sicher</span></span>` : ''}</button></div>`).join('');
   const soon = LAWS.filter(l => !l.ready).slice(0, 2).map(l => `<div class="card lawsoon"><b>${esc(l.label)}</b><span class="mute">bald</span></div>`).join('');
   const news = nw && nw.items && nw.items.length ? `<div class="sec"><span>Neuigkeiten · ${esc(S.law)}</span></div>
-    <div class="card" style="padding:4px 14px">${nw.items.map(x => `<a class="newsl c" href="${esc(nw.gesetz)}" target="_blank" rel="noopener noreferrer"><span class="nx"><span class="nh"><span class="nt">${esc(x.t)}</span><span class="dl">${esc(x.d)}</span></span><span class="ns">${esc(x.s)}</span></span><span class="ris" aria-hidden="true">↗</span></a>`).join('')}</div>` : '';
+    <div class="card newsbox">${nw.items.map(x => `<a class="newsl c" href="${esc(nw.gesetz)}" target="_blank" rel="noopener noreferrer"><span class="nx"><span class="nh"><span class="nt">${esc(x.t)}</span><span class="dl">${esc(x.d)}</span></span><span class="ns">${esc(x.s)}</span></span><span class="ris" aria-hidden="true">↗</span></a>`).join('')}</div>` : '';
   $('#app').innerHTML = `${header('', true)}
     <div class="hero"><button class="mb" data-act="poke" aria-label="Lexi antippen">${LX.svg(S.hm === 'angry' ? 'angry' : 'normal', 'windy' + (S.hm === 'bars' ? ' bars' : ''))}</button><div class="bub l" data-t="l">${esc(greet)}</div></div>
-    <div class="sec"><span>Gesetze</span></div>${ready}${soon}${news}`;
+    <div class="sec"><span>Gesetze</span></div>${ready}<div class="soonrow">${soon}</div>${news}`;
   setDock(tabbar());
 }
 
@@ -547,9 +548,9 @@ function renderHome(){
     list = `<div class="flat">${d.paragrafen.filter(match).map(p => tile(p, '--c1')).join('')}</div>`;
   }
   const raw = buildPool().length, pool = effPool(raw), nk = stacks().filter(s => s.law === S.law).length;
-  $('#app').innerHTML = `${header(esc(d.name)+' · '+total+' Fragen · '+done+' sicher')}
+  $('#app').innerHTML = `${header(esc(d.name)+' · '+done+' von '+total+' sicher')}
     ${lawPills()}
-    <div class="sec"><span>Paragrafen · ${S.sel.size} gewählt</span><span class="mini"><button data-act="all">Alle</button><button data-act="none">Keine</button></span></div>
+    <div class="sec"><span>Paragrafen <span class="n">· ${S.sel.size} gewählt</span></span><span class="mini"><button data-act="all">Alle</button><button data-act="none">Keine</button></span></div>
     ${d.paragrafen.length > SEARCH_MIN ? `<input class="search" id="q" type="search" placeholder="Paragraf oder Stichwort suchen …" value="${esc(S.q)}" aria-label="Paragrafen suchen">` : ''}
     ${list || '<p class="empty">Keine Treffer.</p>'}
     ${modeBar()}${limBox()}
@@ -599,7 +600,7 @@ function renderStats(){
   const rows = groups.map((g,gi) => {
     const qs = g.ps.flatMap(p => p.q), a = qs.filter(q => h[q.id]), p = a.reduce((x,q)=>x+h[q.id].last,0);
     const quote = a.length ? Math.round(p/(4*a.length)*100) : 0;
-    return `<div class="row" style="--cc:var(--c${(gi%5)+1})"><span class="t">${esc(g.name)} <span class="mute" style="font-weight:500">· ${a.length} von ${qs.length} beantwortet</span></span><div class="track"><i style="width:${quote}%"></i></div><span class="v">${a.length?quote+' %':'–'}</span></div>`;
+    return `<div class="row" style="--cc:var(--c${(gi%5)+1})"><span class="t">${esc(g.name)} <span class="mute" style="font-weight:500">${a.length} von ${qs.length} beantwortet</span></span><div class="track"><i style="width:${quote}%"></i></div><span class="v">${a.length?quote+' %':'–'}</span></div>`;
   }).join('');
   const fl = flags(), kl = klausuren().filter(x => S.flt === 'Alle' || x.law === S.flt), shown = S.histAll ? kl : kl.slice(0, 10);
   const histRows = kl.length
@@ -630,7 +631,7 @@ function renderQ(){
   const r = S.run, it = r.items[r.i], q = it.q, total = r.items.length;
   const fl = flags().includes(q.id), pick = r.pick;
   const last = r.res[r.res.length-1];
-  let h = `<div class="meta"><span>Frage ${r.i+1} / ${total} · ${esc(it.p.label)}</span><span style="display:flex;align-items:center;gap:8px">${r.res.reduce((a,x)=>a+x.pts,0)} Punkte (max. ${total*4})${miniLexi()}</span></div>
+  let h = `<div class="meta"><span>Frage ${r.i+1} / ${total}</span><span style="display:flex;align-items:center;gap:8px">${r.res.reduce((a,x)=>a+x.pts,0)} Punkte (max. ${total*4})${miniLexi()}</span></div>
     <div class="bar"><i style="width:${(r.i + (r.checked?1:0))/total*100}%"></i></div>
     <div class="qstick"><div class="qbox"><div class="lab"><b>?</b>Frage · ${esc(it.p.label)} ${esc(S.law)} · ${LVN[q.lv || 2]}</div><h2>${linkAll(esc(q.f), it.p.n)}</h2></div>`;
   h += `<div class="shead"><span class="sp"></span><span>Richtig</span><span>Falsch</span></div></div>`;
@@ -647,7 +648,7 @@ function renderQ(){
       cls = pts > 0 ? ' ok' : ' bad';
       fb = (!s.w && s.k) ? `<span class="why"><b>Erklärung:</b> ${esc(s.k)}</span>` : '';
     }
-    h += `<div class="st${cls}"><div class="txt">${linkAll(esc(s.t), it.p.n)}${fb}</div>${cb(true, 'Richtig')}${cb(false, 'Falsch')}</div>`;
+    h += `<div class="st${cls}"><div class="txt">${linkAll(esc(s.t), it.p.n)}</div>${cb(true, 'Richtig')}${cb(false, 'Falsch')}${fb}</div>`;
   });
   if(r.checked){
     h += `<div class="score"><b>${punkte(last.pts)}</b><span class="mute">von höchstens 4 in dieser Frage</span></div>
@@ -686,7 +687,7 @@ function cardPool(){
 function modeBar(){
   const m = S.mode === 'k' ? 'k' : 'mc', lv = cardLv();
   return `<div class="modebar"><div class="sec"><span>Modus</span></div><div class="mseg"><button class="${m==='mc'?'on':''}" data-act="mode" data-m="mc" aria-pressed="${m==='mc'}">Multiple Choice<small>4 Aussagen</small></button><button class="kb ${m==='k'?'on':''}" data-act="mode" data-m="k" aria-pressed="${m==='k'}">Karteikarten<small>Umdrehen</small></button></div>
-    <div class="sec" style="margin-top:6px"><span>Schwierigkeit</span></div><div class="klvs" role="group" aria-label="Schwierigkeit">${[1,2,3].map(n => `<button class="${lv.has(n)?'on':''}" data-act="klv" data-l="${n}" aria-pressed="${lv.has(n)}">${LVN[n]}</button>`).join('')}</div></div>`;
+    <div class="sec"><span>Schwierigkeit</span></div><div class="klvs" role="group" aria-label="Schwierigkeit">${[1,2,3].map(n => `<button class="${lv.has(n)?'on':''}" data-act="klv" data-l="${n}" aria-pressed="${lv.has(n)}">${LVN[n]}</button>`).join('')}</div></div>`;
 }
 function startCards(){
   const B = cardBoxes(), pool = shuffle(cardPool());
@@ -790,10 +791,10 @@ function renderResult(){
   const mood = note === 1 ? 'happy' : (note === 5 ? 'sad' : 'normal'), cls = note === 1 ? 'dance-hop' : (note === 5 ? 'slump' : 'nod');
   const msg = note === 1 ? 'Glänzend! Das war einen Hüpfer wert.' : (note === 5 ? 'Nicht schlimm. Wir üben die Stolpersteine.' : 'Solide. Eine Runde noch?');
   let conf = ''; if(note === 1){ const cs = ['#2457D6','#F2A93B','#FF8FA3','#4CC38A','#E8782A']; for(let i=0;i<18;i++) conf += `<i style="left:${4+i*5.4}%;background:${cs[i%5]};animation-delay:${(i%6)*.18}s"></i>`; }
-  $('#app').innerHTML = `<div class="conf" aria-hidden="true">${conf}</div><h1>${r.klausur ? esc(r.klausur.name) : 'Auswertung'}</h1><p class="mute" style="margin-top:2px">${r.res.length}${complete ? '' : ' von ' + r.items.length} Fragen beantwortet</p>
+  $('#app').innerHTML = `<div class="conf" aria-hidden="true">${conf}</div><h1>${r.klausur ? esc(r.klausur.name) : 'Auswertung'}</h1><p class="mute" style="margin-top:2px">${r.res.length}${complete ? '' : ' von ' + r.items.length} ${r.res.length === 1 && complete ? 'Frage' : 'Fragen'} beantwortet</p>
     <div class="rbox">${LX.svg(mood, cls)}<div class="bub u" data-t="u">${msg}</div></div>
-    <div class="ring"><svg width="160" height="160" viewBox="0 0 150 150" role="img" aria-label="${pc} Prozent"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="75" cy="75" r="60" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 75 75)"/><text x="75" y="75" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="var(--ink)">${pc} %</text></svg></div>
-    <div class="score"><b>Note ${note}</b><span class="mute">${NOTEN[note-1]} · ${pts} von ${mx} Punkten</span></div>
+    <div class="rescard"><div class="ring"><svg width="160" height="160" viewBox="0 0 150 150" role="img" aria-label="${pc} Prozent"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="75" cy="75" r="60" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 75 75)"/><text x="75" y="75" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="var(--ink)">${pc} %</text></svg></div>
+    <div class="rn"><b class="g${note}">Note ${note}</b><span>${NOTEN[note-1]}</span><span>${pts} von ${mx} Punkten</span></div></div>
     ${saveMsg ? `<p class="note" style="margin-top:4px">${esc(saveMsg)}</p>` : ''}
     <div class="sec"><span>Nach Paragraf</span></div><div class="card">${Object.values(by).map(b => { const q = Math.round(b.pts/b.max*100); return `<div class="row" style="--cc:var(${colorOf(b.n)})"><span class="t">${esc(b.label)}</span><div class="track"><i style="width:${q}%"></i></div><span class="v">${q} %</span></div>`; }).join('')}</div>`;
   setDock(`<div class="actbar"><button class="btn alt" data-act="home">Zur Auswahl</button><button class="btn" data-act="retry" ${weak.length?'':'disabled'}>${weak.length ? weak.length+' Fehler wiederholen' : 'Alles richtig'}</button></div>`);
@@ -811,17 +812,17 @@ function renderSettingsView(){
   let h = '';
   if(S.set === 'menu'){
     const G = grades();
-    h = `<div class="top"><h1>Einstellungen</h1></div><div style="margin:6px 0 10px">${back('Zurück')}</div>`
-      + row('grades', '1', 'Notenschlüssel', 'Note 1 ab ' + gs(G[0]) + ' %')
-      + row('learn', '▤', 'Lernen', (SET.ord === 'mix' ? 'Gemischt' : 'Nach Paragraf'))
-      + row('look', '◐', 'Darstellung', ({system:'System', light:'Hell', dark:'Dunkel'})[SET.theme] + ' · Schrift ' + ({s:'klein', n:'normal', l:'groß'})[SET.font])
-      + row('home', '⌂', 'Zum Home-Bildschirm', isStandalone() ? 'Als App installiert' : 'Anleitung · empfohlen')
-      + row('tour', '?', 'Tutorial', 'Kurze Tour noch einmal ansehen')
-      + row('help', '?', 'Hilfe', 'Begriffe kurz erklärt, mit Suche').replace('data-act="set-open" data-s="help"', 'data-act="help"')
-      + (CL.length ? row('chg', '↻', 'Change-log', 'Was sich zuletzt geändert hat') : '')
-      + row('backup', '⇅', 'Sicherung', store.get('rt.bk', 0) ? 'Letzte Sicherung: ' + bkDate(store.get('rt.bk', 0)) : 'Lernstand sichern und laden')
+    h = `<div class="top"><h1>Einstellungen</h1></div><div style="margin:6px 0 10px">${back('Zurück')}</div><div class="setlist">`
+      + row('grades', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.700 19.4l1.200-6L3.400 9.300l6-.7z"/></svg>', 'Notenschlüssel', 'Note 1 ab ' + gs(G[0]) + ' %')
+      + row('learn', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>', 'Lernen', (SET.ord === 'mix' ? 'Gemischt' : 'Nach Paragraf'))
+      + row('look', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg>', 'Darstellung', ({system:'System', light:'Hell', dark:'Dunkel'})[SET.theme] + ' · Schrift ' + ({s:'klein', n:'normal', l:'groß'})[SET.font])
+      + '</div><div class="setlist">' + row('home', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 8v7M8.500 11.500h7"/></svg>', 'Zum Home-Bildschirm', isStandalone() ? 'Als App installiert' : 'Anleitung · empfohlen')
+      + row('tour', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>', 'Tutorial', 'Kurze Tour noch einmal ansehen')
+      + row('help', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.600a2.400 2.400 0 1 1 3.400 2.200c-.8.4-1.100.9-1.100 1.700M12 16.600v.1"/></svg>', 'Hilfe', 'Begriffe kurz erklärt, mit Suche').replace('data-act="set-open" data-s="help"', 'data-act="help"')
+      + '</div><div class="setlist">' + (CL.length ? row('chg', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><path d="M4 12a8 8 0 1 0 2.500-5.800L4 8.500"/><path d="M4 4v4.500h4.500"/></svg>', 'Change-log', 'Was sich zuletzt geändert hat') : '')
+      + row('backup', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10l4 4 4-4"/><path d="M4 15v3a2.500 2.500 0 0 0 2.500 2.500h11A2.500 2.500 0 0 0 20 18v-3"/></svg>', 'Sicherung', store.get('rt.bk', 0) ? 'Letzte Sicherung: ' + bkDate(store.get('rt.bk', 0)) : 'Lernstand sichern und laden')
       + row('legal', '§', 'Rechtliches', 'Impressum · Datenschutz · Nutzung · Lizenzen')
-      + '<p class="hint" style="margin-top:10px">Alle Einstellungen gelten nur auf diesem Gerät.</p>';
+      + '</div><p class="hint" style="margin-top:0">Alle Einstellungen gelten nur auf diesem Gerät.</p>';
   } else if(S.set === 'grades'){
     const n = NOTEN.slice(0,4), g = S.gdraft.map(x => Number(String(x).trim().replace(',', '.'))), ok = g.every((x,i) => isFinite(x) && x > 0 && x <= 100 && (i === 0 || x < g[i-1]));
     const ex = Math.round(40/48*1000)/10, G = ok ? g : grades(), nt = noteOf(40, 48, G);
@@ -867,7 +868,7 @@ function renderSettingsView(){
         <div class="bkwarn" id="bkask" hidden><b id="bksum"></b><br>Das ersetzt deinen jetzigen Lernstand auf diesem Gerät. Fortfahren?
           <div class="bkrow"><button class="btn" data-act="bk-yes">Ja, ersetzen</button><button class="btn alt" data-act="bk-no">Abbrechen</button></div></div></div>`;
   } else if(S.set === 'legal'){
-    h = back('Einstellungen') + `<div class="top"><h1>Rechtliches</h1></div><div style="margin-top:10px">${['imp','dsv','nut','lic'].filter(k => LEGAL[k]).map(k => row(k, esc(LEGAL[k].ic), esc(LEGAL[k].t), esc(LEGAL[k].sub))).join('')}</div>`;
+    h = back('Einstellungen') + `<div class="top"><h1>Rechtliches</h1></div><div class="setlist" style="margin-top:12px">${['imp','dsv','nut','lic'].filter(k => LEGAL[k]).map(k => row(k, esc(LEGAL[k].ic), esc(LEGAL[k].t), esc(LEGAL[k].sub))).join('')}</div>`;
   } else if(LEGAL[S.set]){
     h = docPage(S.set);
   }
@@ -1000,7 +1001,7 @@ function renderSheet(){
         <button class="btn soft" data-act="qr">${sh.qr?'QR-Code ausblenden':'QR-Code anzeigen'}</button>
       </div>
       ${sh.qr ? `<div class="qr">${qr || '<span>QR-Code konnte nicht erzeugt werden.</span>'}<span>Mit der Kamera scannen</span></div>` : ''}
-      <div class="tip"><span aria-hidden="true">💡</span><div><b>Tipp für Empfänger:</b> In Safari öffnen, auf Teilen tippen und „Zum Home-Bildschirm“ wählen. Dann läuft die App wie eine normale App, auch offline. Klausuren und Fortschritt gelten nur dort, wo sie angelegt wurden (Safari oder Home-Bildschirm-App).</div></div>
+      <div class="tip"><div><b>Tipp für Empfänger:</b> In Safari öffnen, auf Teilen tippen und „Zum Home-Bildschirm“ wählen. Dann läuft die App wie eine normale App, auch offline. Klausuren und Fortschritt gelten nur dort, wo sie angelegt wurden (Safari oder Home-Bildschirm-App).</div></div>
     </div></div>`;
   if(had){ const el = root.querySelector('[data-act="' + had + '"]'); if(el) el.focus(); }
 }
