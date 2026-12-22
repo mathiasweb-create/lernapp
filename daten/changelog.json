@@ -1,5 +1,29 @@
 [
  {
+  "v": 13,
+  "s": "3.1",
+  "n": "Feinschliff",
+  "d": "22.12.2026",
+  "t": [
+   {
+    "h": "Aufgeräumtes Design",
+    "x": "Größere Schrift, ruhigere Flächen und Einstellungen in drei Gruppen."
+   },
+   {
+    "h": "Fortschritt auf der Startseite",
+    "x": "Beim Gesetz siehst du, wie viele Fragen du schon sicher kannst."
+   },
+   {
+    "h": "Lexi neu gezeichnet",
+    "x": "Lexi hat jetzt feineres Fell, Wangen und Pfoten."
+   },
+   {
+    "h": "Bessere Lesbarkeit",
+    "x": "Haken im Dunkelmodus und das Kästchen „Nur Fragen, die ich noch nicht sicher kann“ sind wieder sichtbar."
+   }
+  ]
+ },
+ {
   "v": 12,
   "s": "3.0",
   "n": "Karteikarten",

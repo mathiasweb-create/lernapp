@@ -190,29 +190,44 @@ const URL = process.env.APP_URL || 'http://localhost:8123/';
   await p.keyboard.press('Escape'); await wait(150);
   ok(!(await p.isVisible('.pop')), 'Pop-up schließt mit Escape');
 
+  /* ---- Design-Feinschliff (Wunsch 63) ---- */
+  const df = await p.evaluate(() => {
+    const keep = { view: S.view, run: S.run, sel: S.sel, only: S.onlyOpen }, root = document.documentElement, th = root.getAttribute('data-theme'), o = {};
+    S.view = 'home'; render();
+    const cb = getComputedStyle(document.querySelector('.quiet .cb')); o.box = parseFloat(cb.borderTopWidth) > 0 && cb.width === '24px';
+    root.setAttribute('data-theme', 'dark');
+    S.run = { items: S.data.paragrafen[0].q.slice(0, 1).map(q => ({ q, p: S.data.paragrafen[0], order: [0, 1, 2, 3] })), i: 0, pick: new Map(), checked: true, res: [{ id: 'x', n: S.data.paragrafen[0].n, label: 'x', pts: 0 }], klausur: null };
+    S.view = 'quiz'; render();
+    const sol = document.querySelector('.st .cb.sol i'); sol.style.transition = 'none'; const st = getComputedStyle(sol); o.dark = st.color !== st.backgroundColor && st.color !== 'rgb(255, 255, 255)';
+    S.view = 'result'; render(); o.one = document.querySelector('#app').textContent.includes('1 Frage beantwortet');
+    if(th) root.setAttribute('data-theme', th); else root.removeAttribute('data-theme');
+    Object.assign(S, { view: keep.view, run: keep.run, sel: keep.sel, onlyOpen: keep.only }); render(); return o;
+  });
+  ok(df.box, 'Kästchen „Nur Fragen …“ ist sichtbar'); ok(df.dark, 'Haken der Lösung im Dunkelmodus sichtbar'); ok(df.one, 'Einzahl: 1 Frage beantwortet');
+
   /* ---- Weitere Prüfungen ---- */
   ok(await p.evaluate(() => /LexCoach/.test(SHARE_TEXT) && !/Rechtstrainer/.test(document.documentElement.outerHTML.replace(/localStorage[^;]*/g, ''))), 'kein „Rechtstrainer“ mehr im Seitenquelltext');
   const mf = JSON.parse(await (await fetch(URL + 'manifest.webmanifest')).text());
   ok(mf.name === 'LexCoach' && mf.short_name === 'LexCoach', 'Manifest: LexCoach');
   /* ---- Change-log nach Update (Wunsch 38) ---- */
-  ok(await p.evaluate(() => localStorage.getItem('rt.seen') === '12'), 'neuer Nutzer: Change-log gilt als gesehen, kein Pop-up');
+  ok(await p.evaluate(() => localStorage.getItem('rt.seen') === '13'), 'neuer Nutzer: Change-log gilt als gesehen, kein Pop-up');
   const c2 = await b.newContext({ viewport: { width: 390, height: 780 } });
   await c2.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', '1'); localStorage.setItem('rt.tour', 'true'); localStorage.setItem('rt.a2hs', 'true'); } });
   const q = await c2.newPage(); q.setDefaultTimeout(6000);
   await q.goto(URL); await q.waitForSelector('#ovl .clg');
-  ok((await q.textContent('#ovl')).includes('Neu in LexCoach') && (await q.textContent('#ovl')).includes('Karteikarten für alle') && !(await q.locator('#ovl svg').count()), 'bestehender Nutzer sieht das Change-log (ohne Lexi)');
+  ok((await q.textContent('#ovl')).includes('Neu in LexCoach') && (await q.textContent('#ovl')).includes('Aufgeräumtes Design') && !(await q.locator('#ovl svg').count()), 'bestehender Nutzer sieht das Change-log (ohne Lexi)');
   await q.click('[data-act="log-more"]'); ok((await q.textContent('#ovl')).includes('Change-log'), 'Frühere Updates klappen auf');
   await q.click('[data-act="log-close"]'); await wait(300);
-  ok(await q.locator('#ovl').evaluate(e => e.innerHTML === '') && (await q.evaluate(() => localStorage.getItem('rt.seen'))) === '12', 'Alles klar schließt und merkt sich die Version');
+  ok(await q.locator('#ovl').evaluate(e => e.innerHTML === '') && (await q.evaluate(() => localStorage.getItem('rt.seen'))) === '13', 'Alles klar schließt und merkt sich die Version');
   await q.reload(); await wait(800); ok(await q.locator('#ovl .clg').count() === 0, 'nach Neuladen kein Pop-up mehr');
   await q.click('[data-act="settings"]'); await q.click('[data-s="chg"]');
   ok((await q.textContent('#app')).includes('Change-log') && (await q.textContent('#app')).includes('Erste Version'), 'Einstellungen: Change-log zeigt alle Updates');
-  ok(await q.locator('details.up').count() === 13 && await q.locator('details.up[open]').count() === 1, 'Change-log: 13 Updates, nur das neueste offen');
+  ok(await q.locator('details.up').count() === 14 && await q.locator('details.up[open]').count() === 1, 'Change-log: 14 Updates, nur das neueste offen');
   await c2.close();
   ok(await p.evaluate(() => { S.run = {items:[{q:{id:'t',f:'x',ref:'',lv:1,s:[{t:'a',w:true,k:''},{t:'b',w:false,k:'e'},{t:'c',w:true,k:''},{t:'d',w:false,k:'e'}]},p:{n:'4',label:'§ 4',title:'',text:'',stand:''},order:[0,1,2,3]}], i:0, pick:new Map([[0,true],[1,true]]), checked:false, res:[], klausur:null, saved:true, egg:false, demo:true}; S.view = 'quiz'; render(); const sticky = getComputedStyle(document.querySelector('.qstick')).position === 'sticky'; document.querySelector('[data-act="check"]').click(); const ok = document.querySelectorAll('.st.ok').length, bad = document.querySelectorAll('.st.bad').length, miss = document.querySelectorAll('.st.miss').length, sol = document.querySelectorAll('.cb.sol').length; return sticky && ok === 1 && bad === 3 && miss === 0 && sol === 4; }), 'Auflösung: grün/rot, kein Gelb, Frage-Kasten sticky');
   /* ---- Karteikarten (Wunsch 41, seit 3.0 für alle) ---- */
   const c3 = await b.newContext({ viewport: { width: 390, height: 780 } });
-  await c3.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', '1'); localStorage.setItem('rt.tour', 'true'); localStorage.setItem('rt.a2hs', 'true'); localStorage.setItem('rt.seen', '12'); } });
+  await c3.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', '1'); localStorage.setItem('rt.tour', 'true'); localStorage.setItem('rt.a2hs', 'true'); localStorage.setItem('rt.seen', '13'); } });
   const k = await c3.newPage(); k.setDefaultTimeout(6000);
   await k.goto(URL); await k.waitForSelector('#app'); await wait(500);
   await k.click('[data-act="tab"][data-v="home"]'); await wait(600);
