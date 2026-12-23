@@ -254,6 +254,8 @@ pre.law{white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-serif,Georgi
 .emp{text-align:center;padding:14px 8px;color:var(--mute);font-size:13px}.emp svg{width:90px;height:auto;display:block;margin:0 auto 6px}
 </style>
 <link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="serie.css">
+<link rel="stylesheet" href="pruef.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></svg>
@@ -267,6 +269,7 @@ pre.law{white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-serif,Georgi
 <script src="vendor/qrcode.js"></script>
 <script src="lexi.js"></script>
 <script src="legal.js"></script>
+<script src="serie.js"></script>
 <script>
 "use strict";
 /* LexCoach · © 2026 Mathias Blanck. Alle Rechte vorbehalten. */
@@ -282,7 +285,7 @@ const store = {
 };
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 /* ---------- Sicherung (Wunsch 57): Lernstand als Textcode sichern und laden ---------- */
-const BK_TYPES = {'rt.law':'string','rt.onlyOpen':'boolean','rt.hist2':'object','rt.stacks':'array','rt.klausur':'array','rt.grades':'array','rt.flags':'array','rt.set':'object','rt.lv':'array','rt.mode':'string','rt.cards':'object'};   // nur Lernstand und Einstellungen; Gerätemerker (rt.a2hs, rt.tour, rt.seen, rt.bk) bleiben auf dem Gerät
+const BK_TYPES = {'rt.law':'string','rt.onlyOpen':'boolean','rt.hist2':'object','rt.stacks':'array','rt.klausur':'array','rt.grades':'array','rt.flags':'array','rt.set':'object','rt.lv':'array','rt.mode':'string','rt.cards':'object','rt.log':'object','rt.tag':'object','rt.bel':'object'};   // nur Lernstand und Einstellungen; Gerätemerker (rt.a2hs, rt.tour, rt.seen, rt.bk) bleiben auf dem Gerät
 const bkType = k => BK_TYPES[k] || (/^rt\.(sel|open)\.[A-Za-z]{1,10}$/.test(k || '') ? 'array' : '');
 const bkKey = k => !!bkType(k);
 function bkValid(k, v){
@@ -412,7 +415,7 @@ function groupsOf(d){
 }
 
 /* ================= Einstellungen (Gerät) ================= */
-const DEF_SET = {lim:0, ord:'mix', theme:'system', font:'n', rm:false, says:true};
+const DEF_SET = {lim:0, ord:'mix', theme:'system', font:'n', rm:false, says:true, ziel:10};
 function loadSet(){
   const r = store.get('rt.set', {}), s = Object.assign({}, DEF_SET);
   if(Number.isInteger(r.lim) && r.lim >= 0 && r.lim <= 10000) s.lim = r.lim;
@@ -421,6 +424,7 @@ function loadSet(){
   if(['s','n','l'].includes(r.font)) s.font = r.font;
   if(typeof r.rm === 'boolean') s.rm = r.rm;
   if(typeof r.says === 'boolean') s.says = r.says;
+  if([0,5,10,20].includes(r.ziel)) s.ziel = r.ziel;
   return s;
 }
 let SET = loadSet();
@@ -430,7 +434,10 @@ function applySettings(){
   r.classList.toggle('rm', SET.rm);
   const app = $('#app'); if(app) app.style.zoom = ({s:.92, n:1, l:1.12})[SET.font];
   LX.enable(SET.says);
-  const tc = document.getElementById('tc'); if(tc){ const dark = SET.theme === 'dark' || (SET.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); tc.setAttribute('content', dark ? '#0E1626' : '#F3F6FB'); }
+  setTc();
+}
+function setTc(){   // Farbe der Statusleiste, im Prüfungsraum grauweiß
+  const tc = document.getElementById('tc'); if(tc){ const dark = SET.theme === 'dark' || (SET.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); tc.setAttribute('content', document.documentElement.classList.contains('pz') ? '#E8E9EA' : dark ? '#0E1626' : '#F3F6FB'); }
 }
 function saveSet(p){ SET = Object.assign({}, SET, p); store.set('rt.set', SET); applySettings(); }
 const isStandalone = () => !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
@@ -476,11 +483,12 @@ function render(keep){
   $('#app').classList.toggle('nodock', S.view === 'settings');
   $('#app').classList.toggle('tabonly', S.view === 'start');
   const hb = $('#helpbtn'); if(hb){ hb.style.display = S.view === 'quiz' ? '' : 'none'; hb.classList.toggle('left', S.view === 'quiz'); }   // Hilfe-Knopf nur in den Fragen (Wunsch 55), oben rechts
-  ({start:renderStart, home:renderHome, stacks:renderStacks, stats:renderStats, quiz:renderQ, result:renderResult, settings:renderSettingsView, cards:renderCards, cardsdone:renderCardsDone})[S.view]();
+  ({start:renderStart, home:renderHome, stacks:renderStacks, stats:renderStats, quiz:renderQ, result:renderResult, settings:renderSettingsView, cards:renderCards, cardsdone:renderCardsDone, pzvor:renderPzVor, pzein:renderPzEin, pz:renderPz, pzab:renderPzAb, pzres:renderPzRes})[S.view]();
+  document.documentElement.classList.toggle('pz', S.view.startsWith('pz')); setTc(); if(S.view === 'start') zeigeZulassung();
   LX.hide();
   LX.paintAll();
   window.scrollTo(0, y);
-  LX.idle(!['quiz','result','start','settings'].includes(S.view) && !S.pop && S.tour === null, 25000, 50000);
+  LX.idle(!S.view.startsWith('pz') && !['quiz','result','start','settings'].includes(S.view) && !S.pop && S.tour === null, 25000, 50000);
   renderOverlay();
 }
 function header(sub, noMini){
@@ -500,7 +508,8 @@ function renderStart(){
   const news = nw && nw.items && nw.items.length ? `<div class="sec"><span>Neuigkeiten · ${esc(S.law)}</span></div>
     <div class="card newsbox">${nw.items.map(x => `<a class="newsl c" href="${esc(nw.gesetz)}" target="_blank" rel="noopener noreferrer"><span class="nx"><span class="nh"><span class="nt">${esc(x.t)}</span><span class="dl">${esc(x.d)}</span></span><span class="ns">${esc(x.s)}</span></span><span class="ris" aria-hidden="true">↗</span></a>`).join('')}</div>` : '';
   $('#app').innerHTML = `${header('', true)}
-    <div class="hero"><button class="mb" data-act="poke" aria-label="Lexi antippen">${LX.svg(S.hm === 'angry' ? 'angry' : 'normal', 'windy' + (S.hm === 'bars' ? ' bars' : ''))}</button><div class="bub l" data-t="l">${esc(greet)}</div></div>
+    <div class="hero"><button class="mb" data-act="poke" aria-label="Lexi antippen">${lexiR(S.hm === 'angry' ? 'angry' : 'normal', 'windy' + (S.hm === 'bars' ? ' bars' : ''))}</button><div class="bub l" data-t="l">${esc(greet)}</div></div>
+    ${pzKarte()}${heuteKarte()}
     <div class="sec"><span>Gesetze</span></div>${ready}<div class="soonrow">${soon}</div>${news}`;
   setDock(tabbar());
 }
@@ -508,7 +517,7 @@ function renderStart(){
 /* ---------- Lernen ---------- */
 function tile(p, cc){
   const on = S.sel.has(p.n);
-  return `<button class="tile ${on?'sel':''}" data-act="tog" data-p="${esc(p.n)}" style="--cc:var(${cc})" aria-pressed="${on}"><span class="ck">✓</span><b>${esc(p.label)}</b><span class="tt">${esc(p.title)}</span><span class="qn">${S.mode === 'k' ? kcount(p.n) + ' Karten' : (nq => nq + ' ' + (nq === 1 ? "Frage" : "Fragen"))(p.q.filter(visibleQ).length)}</span></button>`;
+  return `<button class="tile ${on?'sel':''}" data-act="tog" data-p="${esc(p.n)}" style="--cc:var(${cc})" aria-pressed="${on}"><span class="ck">✓</span><b>${esc(p.label)}</b><span class="tt">${esc(p.title)}</span><span class="qn">${S.mode === 'k' ? kcount(p.n) + ' Karten' : (nq => nq + ' ' + (nq === 1 ? "Frage" : "Fragen"))(p.q.filter(visibleQ).length)}</span>${belohn().s[p.n] ? `<span class="tsg">${siegelSvg(belohn().s[p.n], 22)}</span>` : ''}</button>`;
 }
 function homeDock(){
   const kmode = S.mode === 'k';
@@ -593,6 +602,7 @@ function saveStack(){
 
 /* ---------- Statistik ---------- */
 function renderStats(){
+  if(S.sv === 'e') return renderErfolge();
   const d = S.data, h = hist(), groups = groupsOf(d);
   const all = d.paragrafen.flatMap(p => p.q), ans = all.filter(q => h[q.id]);
   const pts = ans.reduce((a,q) => a + h[q.id].last, 0), safe = ans.filter(q => h[q.id].last >= 4).length;
@@ -607,7 +617,7 @@ function renderStats(){
     ? shown.map(x => `<div class="stack"><div class="sx"><b>${esc(x.name)}</b><small>${esc(datum(x.t))} · ${x.pts} von ${x.mx} Punkten · ${x.pc} %</small></div><span class="gnote n${x.note}">Note ${x.note}</span></div>`).join('') + (kl.length > 10 ? `<button class="sm" data-act="hist-all">${S.histAll ? 'Weniger anzeigen' : 'Alle ' + kl.length + ' anzeigen'}</button>` : '')
     : '<div class="card empty">Noch keine Klausur abgeschlossen. Starte auf „Klausuren“ eine gespeicherte Klausur mit „Start“.</div>';
   const chips = ['Alle'].concat(LAWS.map(l => l.id)).map(id => { const l = LAWS.find(x => x.id === id), off = l && !l.ready; return `<button class="chip${S.flt === id ? ' on' : ''}" data-act="flt" data-l="${esc(id)}" ${off ? 'disabled' : ''}>${esc(l ? l.name : id)}${off ? ' · bald' : ''}</button>`; }).join('');
-  $('#app').innerHTML = `${header('Dein Lernstand')}
+  $('#app').innerHTML = `${header('Dein Lernstand')}${statSeg()}
     <div class="chips" role="group" aria-label="Gesetz filtern">${chips}</div>
     <div class="kpis"><div class="kpi"><b>${ans.length}</b><span>beantwortet</span></div><div class="kpi"><b>${safe}</b><span>sicher (4 Punkte)</span></div><div class="kpi"><b>${ans.length?pc+' %':'–'}</b><span>Quote</span></div></div>
     <div class="sec"><span>Nach Themenfeld</span></div><div class="card">${rows}</div>
@@ -625,7 +635,7 @@ function startRun(pool, klausur, ordered){
   let items = shuffle(pool);
   if(ordered){ const idx = new Map(order().map((n,i) => [n,i])); items = items.slice().sort((a,b) => idx.get(a.p.n) - idx.get(b.p.n)); }
   S.run = {items:items.map(x => ({q:x.q, p:x.p, order:shuffle([0,1,2,3])})), i:0, pick:new Map(), checked:false, res:[], klausur:klausur || null, saved:false, egg:false};
-  S.view = 'quiz'; S.hop = true; render();
+  erNeu(); S.view = 'quiz'; S.hop = true; render();
 }
 function renderQ(){
   const r = S.run, it = r.items[r.i], q = it.q, total = r.items.length;
@@ -651,7 +661,7 @@ function renderQ(){
     h += `<div class="st${cls}"><div class="txt">${linkAll(esc(s.t), it.p.n)}</div>${cb(true, 'Richtig')}${cb(false, 'Falsch')}${fb}</div>`;
   });
   if(r.checked){
-    h += `<div class="score"><b>${punkte(last.pts)}</b><span class="mute">von höchstens 4 in dieser Frage</span></div>
+    h += `<div class="score"><b>${punkte(last.pts)}</b><span class="mute">von höchstens 4 in dieser Frage</span></div>${heuteZeile()}
       <details open><summary>Gesetzestext ${esc(it.p.label)} ${esc(S.law)} · ${esc(q.ref)}</summary><pre class="law">${esc(it.p.title)}\n\n${esc(it.p.text)}</pre>
       <p class="note" style="margin-top:8px">Fassung in Kraft seit ${esc(it.p.stand)} · Quelle: RIS</p></details>
       <div style="margin-top:12px"><button class="sm flag" data-act="flag" aria-pressed="${fl}">⚑ Frage melden</button></div>`;
@@ -666,7 +676,7 @@ function renderQ(){
 function checkAnswer(){
   const r = S.run, it = r.items[r.i], p = score(it.q, r.pick);
   r.res.push({id:it.q.id, n:it.p.n, label:it.p.label, pts:p});
-  const H = hist(); const o = H[it.q.id] || {n:0}; H[it.q.id] = {last:p, n:o.n+1}; store.set('rt.hist2', H);
+  bucheFrage(it.q, p);
   r.checked = true; render();
 }
 function maybeSay(prob){
@@ -694,7 +704,7 @@ function startCards(){
   if(!pool.length){ toast('Keine Karten für diese Auswahl'); return; }
   const items = pool.map((c,i) => ({c, i})).sort((a,b) => ((B[a.c.id]||1) - (B[b.c.id]||1)) || (a.i - b.i)).map(x => ({c:x.c, retry:false})).slice(0, SET.lim || pool.length);   // niedrige Fächer zuerst
   S.cr = {items, i:0, back:false, yes:0, no:0};
-  S.view = 'cards'; render();
+  erNeu(); S.view = 'cards'; render();
 }
 function kDock(){
   const r = S.cr;
@@ -718,7 +728,7 @@ function rateCard(ok){
   if(!it.retry){
     const B = cardBoxes(), cur = B[it.c.id] || 1;
     B[it.c.id] = ok ? Math.min(3, cur + 1) : 1; store.set('rt.cards', B);
-    if(ok) r.yes++; else r.no++;
+    if(ok) r.yes++; else r.no++; zaehle(it.c.id);
   }
   if(!ok && !it.retry) r.items.push({c:it.c, retry:true});
   r.i++; r.back = false;
@@ -730,7 +740,7 @@ function renderCardsDone(){
   const pool = KARTEN.filter(c => S.sel.has(c.n) && lv.has(c.lv)), f = [1,2,3].map(k => pool.filter(c => (B[c.id] || 1) === k).length);
   $('#app').innerHTML = `<div class="top"><h1>Karten geschafft</h1></div><div class="rbox">${LX.svg(r.no ? 'normal' : 'happy')}</div>
     <div class="card kdone"><b>${r.yes} von ${tot} gewusst</b><span class="mute">Nicht gewusste Karten kamen in dieser Runde noch einmal.</span>
-      <div class="kbx"><span>Fach 1 <b>${f[0]}</b></span><span>Fach 2 <b>${f[1]}</b></span><span>Fach 3 <b>${f[2]}</b></span></div></div>`;
+      <div class="kbx"><span>Fach 1 <b>${f[0]}</b></span><span>Fach 2 <b>${f[1]}</b></span><span>Fach 3 <b>${f[2]}</b></span></div></div>${ertrag()}`;
   setDock(`<div class="actbar"><button class="btn alt" data-act="home" style="flex:1">Zu „Lernen“</button><button class="btn kc" data-act="kagain" style="flex:2">Nochmal</button></div>`);
 }
 
@@ -779,7 +789,7 @@ function renderResult(){
   let saveMsg = '';
   if(r.klausur){
     if(complete){
-      if(!r.saved){ r.saved = true; const list = klausuren(); list.unshift({id:Date.now() + '-' + Math.random().toString(36).slice(2,6), t:Date.now(), name:r.klausur.name, law:S.law, paras:r.klausur.paras, n:r.items.length, pts, mx, pc, note}); store.set('rt.klausur', list.slice(0, 200)); }
+      if(!r.saved){ r.saved = true; if(note === 1 && r.items.length >= 5) gibAbz('n1'); const list = klausuren(); list.unshift({id:Date.now() + '-' + Math.random().toString(36).slice(2,6), t:Date.now(), name:r.klausur.name, law:S.law, paras:r.klausur.paras, n:r.items.length, pts, mx, pc, note}); store.set('rt.klausur', list.slice(0, 200)); }
       saveMsg = 'Ergebnis in der Historie gespeichert (Statistik).';
     } else saveMsg = 'Nicht gespeichert: Die Klausur wurde nicht vollständig beantwortet.';
   }
@@ -792,14 +802,16 @@ function renderResult(){
   const msg = note === 1 ? 'Glänzend! Das war einen Hüpfer wert.' : (note === 5 ? 'Nicht schlimm. Wir üben die Stolpersteine.' : 'Solide. Eine Runde noch?');
   let conf = ''; if(note === 1){ const cs = ['#2457D6','#F2A93B','#FF8FA3','#4CC38A','#E8782A']; for(let i=0;i<18;i++) conf += `<i style="left:${4+i*5.4}%;background:${cs[i%5]};animation-delay:${(i%6)*.18}s"></i>`; }
   $('#app').innerHTML = `<div class="conf" aria-hidden="true">${conf}</div><h1>${r.klausur ? esc(r.klausur.name) : 'Auswertung'}</h1><p class="mute" style="margin-top:2px">${r.res.length}${complete ? '' : ' von ' + r.items.length} ${r.res.length === 1 && complete ? 'Frage' : 'Fragen'} beantwortet</p>
-    <div class="rbox">${LX.svg(mood, cls)}<div class="bub u" data-t="u">${msg}</div></div>
+    <div class="rbox">${lexiR(mood, cls)}<div class="bub u" data-t="u">${msg}</div></div>
     <div class="rescard"><div class="ring"><svg width="160" height="160" viewBox="0 0 150 150" role="img" aria-label="${pc} Prozent"><circle cx="75" cy="75" r="60" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="75" cy="75" r="60" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 75 75)"/><text x="75" y="75" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="var(--ink)">${pc} %</text></svg></div>
     <div class="rn"><b class="g${note}">Note ${note}</b><span>${NOTEN[note-1]}</span><span>${pts} von ${mx} Punkten</span></div></div>
+    ${S.run.demo ? '' : ertrag()}
     ${saveMsg ? `<p class="note" style="margin-top:4px">${esc(saveMsg)}</p>` : ''}
     <div class="sec"><span>Nach Paragraf</span></div><div class="card">${Object.values(by).map(b => { const q = Math.round(b.pts/b.max*100); return `<div class="row" style="--cc:var(${colorOf(b.n)})"><span class="t">${esc(b.label)}</span><div class="track"><i style="width:${q}%"></i></div><span class="v">${q} %</span></div>`; }).join('')}</div>`;
   setDock(`<div class="actbar"><button class="btn alt" data-act="home">Zur Auswahl</button><button class="btn" data-act="retry" ${weak.length?'':'disabled'}>${weak.length ? weak.length+' Fehler wiederholen' : 'Alles richtig'}</button></div>`);
   window.scrollTo(0,0);
-  if(complete && r.items.length >= 5 && pts === mx && !r.egg){ r.egg = true; setTimeout(() => { if(S.view === 'result' && S.run === r && !S.sheet && !S.pop && S.tour === null) openSheet({kind:'egg'}, '#sheet .btn'); }, 500); }
+  zeigeRang();
+  if(complete && r.items.length >= 5 && pts === mx && !r.egg){ gibAbz('bdt'); r.egg = true; setTimeout(() => { if(S.view === 'result' && S.run === r && !S.sheet && !S.pop && S.tour === null) openSheet({kind:'egg'}, '#sheet .btn'); }, 500); }
 }
 
 /* ---------- Einstellungen ---------- */
@@ -815,6 +827,7 @@ function renderSettingsView(){
     h = `<div class="top"><h1>Einstellungen</h1></div><div style="margin:6px 0 10px">${back('Zurück')}</div><div class="setlist">`
       + row('grades', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.700 19.4l1.200-6L3.400 9.300l6-.7z"/></svg>', 'Notenschlüssel', 'Note 1 ab ' + gs(G[0]) + ' %')
       + row('learn', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>', 'Lernen', (SET.ord === 'mix' ? 'Gemischt' : 'Nach Paragraf'))
+      + row('ziel', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>', 'Tagesziel und Serie', SET.ziel ? SET.ziel + ' Aufgaben pro Tag' : 'Aus')
       + row('look', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg>', 'Darstellung', ({system:'System', light:'Hell', dark:'Dunkel'})[SET.theme] + ' · Schrift ' + ({s:'klein', n:'normal', l:'groß'})[SET.font])
       + '</div><div class="setlist">' + row('home', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.500" width="12" height="19" rx="3"/><path d="M12 8v7M8.500 11.500h7"/></svg>', 'Zum Home-Bildschirm', isStandalone() ? 'Als App installiert' : 'Anleitung · empfohlen')
       + row('tour', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></svg>', 'Tutorial', 'Kurze Tour noch einmal ansehen')
@@ -831,6 +844,8 @@ function renderSettingsView(){
       <p class="gerr" id="gerr" role="alert">${esc(S.gerr)}</p>
       <p class="hint">Beispiel: 40 von 48 Punkten = ${gs(ex)} % = Note ${nt}. Die Werte müssen von Note 1 bis Note 4 kleiner werden. Eine Änderung gilt für neue Ergebnisse, gespeicherte Klausuren behalten ihre Note.</p>
       <div class="stack2" style="margin-top:14px"><button class="btn" data-act="grades-save">Speichern</button><button class="btn alt" data-act="grades-reset">Standard wiederherstellen (${DEF_GRADES.map(fmtNum).join(' / ')} %)</button></div>`;
+  } else if(S.set === 'ziel'){
+    h = zielSeite(back, seg);
   } else if(S.set === 'learn'){
     h = back('Einstellungen') + `<div class="top"><h1>Lernen</h1></div>
       <p class="hint" style="margin-top:0">Die Zahl der Fragen pro Durchlauf stellst du jetzt direkt auf „Lernen“ ein, unter der Schwierigkeit.</p>
@@ -985,6 +1000,9 @@ function renderSheet(){
   const sh = S.sheet, root = $('#sheet');
   if(!sh){ root.innerHTML = ''; return; }
   if(sh.kind === 'egg') return renderEgg(root);
+  if(sh.kind === 'rang') return renderRang(root, sh);
+  if(sh.kind === 'zul') return renderZul(root, sh);
+  if(sh.kind === 'zeug') return renderZeug(root, sh);
   if(sh.kind === 'ref') return renderRef(root, sh);
   if(sh.kind === 'help') return renderHelp(root, sh);
   const had = root.contains(document.activeElement) && document.activeElement.dataset ? document.activeElement.dataset.act : null;
@@ -1157,10 +1175,10 @@ const ACT = {
   home(){ S.view = 'home'; render(); },
   retry(){ const ids = new Set(S.run.res.filter(x => x.pts < 4).map(x => x.id)); const pool = []; S.data.paragrafen.forEach(p => p.q.forEach(q => { if(ids.has(q.id)) pool.push({q, p}); })); startRun(pool, null, SET.ord === 'para'); },
   flags(){ const txt = 'Gemeldete Fragen (LexCoach): ' + flags().join(', '); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Kopiert'), () => prompt('Bitte kopieren:', txt)); },
-  reset(){ if(confirm('Gesamten Lernfortschritt (Fragen und Karteikarten) auf diesem Gerät löschen?')){ store.set('rt.hist2', {}); store.set('rt.cards', {}); render(true); toast('Fortschritt zurückgesetzt'); } }
+  reset(){ if(confirm('Gesamten Lernfortschritt (Fragen, Karteikarten, Serie, Dienstgrad und Prüfungen) auf diesem Gerät löschen?')){ store.set('rt.hist2', {}); store.set('rt.cards', {}); store.set('rt.log', {}); store.set('rt.tag', {}); store.set('rt.bel', {}); localStorage.removeItem('rt.pr'); S.er = null; render(true); toast('Fortschritt zurückgesetzt'); } }
 };
 let last = {act:'', t:-1000};
-const NAV = ['kstart','kyes','kno','kquit','kagain','check','next','start','retry','quit','stk-save','stk-load','stk-start','home','tour-next','tour-start','a2-yes','a2-later','a2-done'];
+const NAV = ['heute-start','pruef','pz-los','pz-weiter','pz-ab','pz-gib','pz-fertig','pz-feier','pz-durch','pz-erg','pz-raus','kstart','kyes','kno','kquit','kagain','check','next','start','retry','quit','stk-save','stk-load','stk-start','home','tour-next','tour-start','a2-yes','a2-later','a2-done'];
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if(!b || b.disabled) return;
   const a = b.dataset.act;
@@ -1199,22 +1217,27 @@ window.addEventListener('hashchange', () => { if(S.data && applyHash(false)) ren
 window.addEventListener('resize', () => { if(typeof S.tour === 'number') placeTour(); LX.paintAll(); });
 
 /* ================= Start ================= */
-(async function boot(){
+window.addEventListener('DOMContentLoaded', async function boot(){   // erst starten, wenn auch serie_ui.js und pruef_ui.js geladen sind
+  Object.assign(ACT, ACT_NEU);
   applySettings();
   try{ S.data = await loadLaw(S.law); await Promise.all([loadRefs(), loadNews(), loadChangelog(), loadCards(), loadHilfe()]); }
   catch(e){ $('#app').innerHTML = '<h1>LexCoach</h1><p class="mute">Daten konnten nicht geladen werden. Bitte Verbindung prüfen und neu öffnen.</p>'; return; }
   const valid = new Set(order());
   S.sel = new Set(store.get('rt.sel.'+S.law, []).filter(n => valid.has(n)));
   S.open = new Set(store.get('rt.open.'+S.law, []));
+  pruefeBelohnung(true); S.er = null;   // bisherigen Lernstand still übernehmen
   S.view = applyHash(true) ? 'home' : 'start';
   if(!isStandalone() && !store.get('rt.a2hs', false)) S.pop = 'ask'; else afterPop();
   if(CL.length && store.get('rt.seen', 0) < clLatest()){ if(S.pop || S.tour !== null) store.set('rt.seen', clLatest()); else S.pop = 'log'; }   // neue Nutzer (Hinweis/Tutorial) sehen kein Change-log
   render();
   try{ if(sessionStorage.getItem('bkdone')){ sessionStorage.removeItem('bkdone'); setTimeout(() => toast('Sicherung geladen'), 400); } }catch(e){}
-})();
+});
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
+<script src="feuer.js"></script>
+<script src="serie_ui.js"></script>
+<script src="pruef_ui.js"></script>
 </body>
 </html>

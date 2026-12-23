@@ -12,6 +12,8 @@ Multiple-Choice-Training und Karteikarten für Gesetzestexte. Läuft im Browser,
 - **Lernen:** Paragrafen in Themen-Kästen wählen (Kasten antippen = öffnen, Feld links = ganze Gruppe wählen). Beim ersten Öffnen ist nichts gewählt. Start-Knopf zeigt die Fragenzahl.
 - **Frage:** Konkrete Fragestellung im Kasten, 4 Aussagen, bei jeder „Richtig“ oder „Falsch“ setzen oder auslassen. Danach Auflösung mit Erklärung bei falschen Aussagen und dem Gesetzestext.
 - **Karteikarten:** Auf „Lernen“ den Modus „Karteikarten“ wählen (208 Karten, `daten/karten_bdg.json`). Umdrehen, „Gewusst“ oder „Nicht gewusst“; drei Fächer bestimmen, welche Karten zuerst kommen.
+- **Tagesziel, Serie und Laufbahn:** Karte „Heute“ auf der Startseite, Feuerkelch je nach Serienlänge, Siegel je Thema und Dienstgrade für Lexi (Statistik › Erfolge, Einstellungen › Tagesziel und Serie).
+- **Prüfungen E2a und E1:** eigener Prüfungsraum mit 14 Fragen und 30 Minuten, danach Ergebnis und Zeugnis.
 - **Sicherung (Einstellungen):** Lernstand als Text kopieren oder teilen und auf einem anderen Gerät laden. Laden ersetzt den dortigen Stand nach Rückfrage.
 - **Klausuren:** Auswahl unter „Lernen“ (Abschnitt „Klausuren“, antippen zum Öffnen) unter einem Namen speichern, laden oder entfernen. Der Reiter „Klausuren“ ist die Übersicht: Start, Teilen, Entfernen. „Start“ beginnt eine Klausur mit allen Fragen der gespeicherten Paragrafen; das Ergebnis (Punkte, Prozent, Note) kommt in die **Historie** unter „Statistik“.
 - **Verweise:** Strichliert unterstrichene Verweise auf andere Paragrafen oder Gesetze in den Aussagen antippen: ein kleines Fenster beschreibt kurz, worum es geht (Quelle `daten/verweise.json`).
@@ -29,7 +31,8 @@ Multiple-Choice-Training und Karteikarten für Gesetzestexte. Läuft im Browser,
 ## Inhalt
 - `index.html` – App (Oberfläche, Logik). `lexi.js` und `lexi.css` – Maskottchen Lexi, Sprechblasen, Tutorial- und Einstellungs-Gestaltung. `legal.js` – Rechtstexte. `sw.js` – Offline-Cache (Netz zuerst, sonst Cache). `manifest.webmanifest`, Icons.
 - `daten/news.json` – Neuigkeiten je Gesetz (geänderte Paragrafen aus den Bundesgesetzblättern im RIS, von Hand zusammengefasst, Stand im Feld `stand`). `LICENSE`, `robots.txt` – Nutzungsvorbehalt (Alle Rechte vorbehalten, KI-Crawler gesperrt).
-- `daten/bdg.json` – BDG 1979 samt Haftung (AHG, Regress, OHG, PolBEG): 60 Themen, 295 Fragen in drei Stufen (Gesetzestext aus dem RIS; Fragen und Skriptum-Auswahl: tools/skriptum_fragen.json).
+- `serie.js` (Rechenregeln ohne Anzeige), `serie_ui.js`, `serie.css`, `feuer.js` (Kelch-Icon) – Tagesziel, Serie, Siegel, Laufbahn; `pruef_ui.js`, `pruef.css` – Prüfungsraum.
+- `daten/bdg.json` – BDG 1979 samt Haftung (AHG, Regress, OHG, PolBEG): 60 Themen, 315 Fragen in drei Stufen (Gesetzestext aus dem RIS; Fragen und Skriptum-Auswahl: tools/skriptum_fragen.json).
 - `tools/fetch_ris.py` – holt die Gesetzestexte aus dem RIS. `tools/fragen_bdg.py` – Fragen (Quelltext). `tools/build_data.py` baut daraus die JSON-Datei (Abrufdatum kommt aus `meta.json`). `tools/make_icons.py` – Icons.
 - `vendor/qrcode.js` – QR-Generator „qrcode-generator“ von Kazuhiko Arase (MIT-Lizenz, Text in `vendor/qrcode.LICENSE`), lokal eingebunden, damit die App ohne Fremdserver läuft.
 - `BACKLOG.md` – Änderungswünsche und Stand der Umsetzung.

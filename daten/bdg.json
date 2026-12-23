@@ -2,7 +2,7 @@
  "gesetz": "BDG",
  "name": "Beamten-Dienstrechtsgesetz 1979",
  "quelle": "RIS – Bundesrecht konsolidiert (data.bka.gv.at, Gesetzesnummer 10008470)",
- "abgerufen": "2026-11-26",
+ "abgerufen": "2026-12-23",
  "gruppen": [
   {
    "name": "Dienstverhältnis",
@@ -508,6 +508,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-4-13",
+     "ref": "§ 4 Abs. 1, 1a und 1b",
+     "f": "Ein Bewerber ist bei der Bewerbung 17 Jahre alt, beim Eintritt in den Bundesdienst aber 18. Er ist kein österreichischer Staatsbürger, hat aber unbeschränkten Zugang zum österreichischen Arbeitsmarkt. Die Verwendung fällt nicht unter § 42a. Was gilt nach § 4 BDG?",
+     "s": [
+      {
+       "t": "Das Alterserfordernis ist erfüllt.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Die fehlende österreichische Staatsbürgerschaft steht der Ernennung nicht entgegen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Fehlte ihm die volle Handlungsfähigkeit, könnte dieses Erfordernis im Einzelfall entfallen, wenn die für die Verwendung erforderliche Handlungsfähigkeit vorliegt.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Genügen für die Verwendung geringere Deutschkenntnisse, muss er sie nur in dem dafür erforderlichen Ausmaß nachweisen.",
+       "w": true,
+       "k": ""
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -1640,6 +1668,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-22-3",
+     "ref": "§ 22, § 38 Abs. 3 Z 4",
+     "f": "Über einen Beamten wird festgestellt, dass er den zu erwartenden Arbeitserfolg nicht aufgewiesen hat. Die nächste Feststellung fällt positiv aus, die übernächste wieder negativ. Was gilt nach dem BDG?",
+     "s": [
+      {
+       "t": "Der Beamte ist aufgrund dieser drei Feststellungen nicht nach § 22 entlassen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Schon eine negative Feststellung kann ein wichtiges dienstliches Interesse an einer Versetzung begründen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Folgt auf die letzte Feststellung unmittelbar noch eine negative, ist er mit Rechtskraft dieser Feststellung entlassen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Für die Entlassung nach § 22 zählt nur die Gesamtzahl der negativen Feststellungen während des Dienstverhältnisses.",
+       "w": false,
+       "k": "§ 22: Die Feststellung muss zweimal aufeinanderfolgend getroffen worden sein."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -1733,6 +1789,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-36-4",
+     "ref": "§ 36 Abs. 2 bis 4",
+     "f": "Ein Beamter soll zusätzlich Aufgaben übernehmen, die regelmäßig von Beamten einer höheren Verwendungsgruppe ausgeübt werden. Welche Aussagen zu § 36 BDG sind richtig?",
+     "s": [
+      {
+       "t": "Nach Abs. 3 ist das auch ohne seine Zustimmung zulässig, wenn er für die Aufgaben geeignet ist.",
+       "w": false,
+       "k": "§ 36 Abs. 3: Zustimmung und Eignung müssen beide vorliegen."
+      },
+      {
+       "t": "Stimmt er zu, ist das nach Abs. 3 auch dann zulässig, wenn entsprechend eingestufte und geeignete Beamte zur Verfügung stehen.",
+       "w": false,
+       "k": "§ 36 Abs. 3: Das ist nur zulässig, falls entsprechend eingestufte, geeignete Beamte nicht zur Verfügung stehen."
+      },
+      {
+       "t": "Vorübergehende Aufgaben, die nicht zu den Dienstverrichtungen seiner Einstufung gehören, darf er auch dann ablehnen, wenn sie im Interesse des Dienstes notwendig sind.",
+       "w": false,
+       "k": "§ 36 Abs. 4: Zu solchen Aufgaben ist er vorübergehend verpflichtet."
+      },
+      {
+       "t": "Auf einem Arbeitsplatz dürfen auch bei zwingenden dienstlichen Rücksichten nur gleichwertige oder annähernd gleichwertige Aufgaben zusammengefasst werden.",
+       "w": false,
+       "k": "§ 36 Abs. 2: Stehen zwingende dienstliche Rücksichten entgegen, darf davon abgewichen werden."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -2136,6 +2220,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-38-15",
+     "ref": "§ 38 Abs. 5 bis 7",
+     "f": "Einem Beamten wird am 2. März 2026 die schriftliche Verständigung über seine beabsichtigte Versetzung von Amts wegen zugestellt. Was gilt nach § 38 BDG?",
+     "s": [
+      {
+       "t": "Er kann bis einschließlich 16. März 2026 Einwendungen vorbringen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Soll er in ein anderes Ressort versetzt werden, muss dessen Leiterin oder Leiter zustimmen, sonst ist der Bescheid mit Nichtigkeit bedroht.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Bringt er keine Einwendungen vor, braucht die Dienstbehörde seine ausdrückliche schriftliche Zustimmung.",
+       "w": false,
+       "k": "§ 38 Abs. 6: Werden fristgerecht keine Einwendungen vorgebracht, gilt das als Zustimmung zur Versetzung."
+      },
+      {
+       "t": "Gilt seine Zustimmung als erteilt, kann die Versetzung durch einfache Weisung verfügt werden.",
+       "w": false,
+       "k": "§ 38 Abs. 7: Die Versetzung ist mit Bescheid zu verfügen."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -5881,6 +5993,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-50-3",
+     "ref": "§ 50 Abs. 1 bis 3",
+     "f": "Für einen Beamten wird an einem dienstfreien Samstag Rufbereitschaft angeordnet. Welche Aussagen zu § 50 BDG sind richtig?",
+     "s": [
+      {
+       "t": "Er darf sich auch außerhalb seiner Wohnung aufhalten, solange er jederzeit erreichbar und binnen kürzester Zeit zum Dienstantritt bereit ist.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Bei der Dienststellenbereitschaft könnte ihm statt der Dienststelle auch ein bestimmter anderer Ort vorgeschrieben werden.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Rufbereitschaft darf auch laufend angeordnet werden, wenn das für die Dienststelle zweckmäßig ist.",
+       "w": false,
+       "k": "§ 50 Abs. 3: Rufbereitschaft ist nur fallweise und nur zulässig, soweit es dienstliche Rücksichten zwingend erfordern."
+      },
+      {
+       "t": "Bei der Wohnungsbereitschaft könnte er seinen Aufenthaltsort frei wählen, wenn er telefonisch erreichbar ist.",
+       "w": false,
+       "k": "§ 50 Abs. 2: Bei der Wohnungsbereitschaft muss er sich in seiner Wohnung erreichbar halten."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -5946,6 +6086,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-51-3",
+     "ref": "§ 51 Abs. 1 und 2",
+     "f": "Ein Beamter mit Dienst von Montag bis Freitag ist am Montag und Dienstag wegen Krankheit abwesend. Was gilt nach § 51 BDG?",
+     "s": [
+      {
+       "t": "Eine ärztliche Bescheinigung muss er für diese zwei Tage nur vorlegen, wenn der Vorgesetzte oder der Leiter der Dienststelle es verlangt.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Bleibt er bis einschließlich Freitag krank, muss er auch ohne Verlangen eine ärztliche Bescheinigung vorlegen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Den Grund seiner Abwesenheit muss er dem Vorgesetzten auch dann unverzüglich melden, wenn keine ärztliche Bescheinigung nötig ist.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Verlangt der Vorgesetzte eine Bescheinigung und legt er sie nicht vor, gilt die Abwesenheit als nicht gerechtfertigt.",
+       "w": true,
+       "k": ""
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -6011,6 +6179,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-145-3",
+     "ref": "§ 145 Abs. 1 und 2",
+     "f": "Ein Exekutivbeamter ist für 10:00 Uhr als Zeuge vor Gericht geladen, weil er im Exekutivdienst etwas wahrgenommen hat. Seine Einvernahme endet um 11:00 Uhr. Was gilt nach § 145 BDG?",
+     "s": [
+      {
+       "t": "Die Zeit, die wegen der Ladung als Dienstzeit gilt, beginnt um 10:00 Uhr.",
+       "w": false,
+       "k": "§ 145 Abs. 1: Sie beginnt 60 Minuten vor dem festgesetzten Ladungstermin, hier um 9:00 Uhr."
+      },
+      {
+       "t": "Die Zeit, die wegen der Ladung als Dienstzeit gilt, endet um 12:00 Uhr.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Dieselbe Regel würde gelten, wenn er als Zeuge zu einem Vorfall geladen wäre, den er privat beobachtet hat.",
+       "w": false,
+       "k": "§ 145 Abs. 1: Die Wahrnehmung muss in Ausübung des Exekutivdienstes getroffen worden sein."
+      },
+      {
+       "t": "Wäre er wegen seines dienstlichen Verhaltens als Beschuldigter geladen, gälte die Zeit unabhängig vom Ausgang des Verfahrens als Dienstzeit.",
+       "w": false,
+       "k": "§ 145 Abs. 2: Das gilt nur, wenn das Verfahren mit Freispruch oder durch Einstellung endet."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -6411,6 +6607,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-68-4",
+     "ref": "§ 68 Abs. 3 und 4",
+     "f": "Eine Beamtin gibt am 1. Februar bekannt, dass sie am 15. Juni ihren „persönlichen Feiertag“ nimmt. Was gilt nach § 68 BDG?",
+     "s": [
+      {
+       "t": "Die Bekanntgabe ist rechtzeitig erfolgt.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Wird sie an diesem Tag zulässig zum Dienst herangezogen, bleibt ihr Urlaubsausmaß unverändert.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Wird sie an diesem Tag zulässig zum Dienst herangezogen, darf sie im selben Kalenderjahr keinen anderen Tag mehr einseitig festlegen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Der Vorgesetzte kann den Tag ablehnen, wenn ihm ein anderer Termin dienstlich zweckmäßiger erscheint.",
+       "w": false,
+       "k": "§ 68 Abs. 3 und 4: Der Tag wird einseitig festgelegt. Eine Heranziehung zum Dienst ist nur in den dort genannten Fällen und nur zulässig, wenn sie zwingend geboten ist."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -6476,6 +6700,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-69-3",
+     "ref": "§ 69 Abs. 1 bis 3",
+     "f": "Ein Beamter konnte seinen Erholungsurlaub aus dem Jahr 2025 wegen Krankheit bis zum 31. Dezember 2026 nicht verbrauchen. Welche Aussagen zum Verfall sind richtig?",
+     "s": [
+      {
+       "t": "Der Urlaub verfällt in diesem Fall grundsätzlich erst mit Ablauf des Jahres 2027.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Hat der Vorgesetzte nicht rechtzeitig, unmissverständlich und nachweislich auf den Verbrauch hingewirkt, tritt der Verfall nicht ein.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Derselbe Aufschub gilt, wenn der Beamte den Urlaub aus privaten Gründen aufgespart hat.",
+       "w": false,
+       "k": "§ 69 Abs. 1: Der Aufschub setzt dienstliche Gründe, Krankheit, Unfall, Gebrechen oder ein Beschäftigungsverbot nach dem MSchG voraus."
+      },
+      {
+       "t": "Eine Karenz nach dem VKG würde den Verfallstermin unabhängig von ihrer Dauer um ein Kalenderjahr hinausschieben.",
+       "w": false,
+       "k": "§ 69 Abs. 2: Der Verfallstermin wird um den Zeitraum der Karenz hinausgeschoben."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -6578,6 +6830,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-71-3",
+     "ref": "§ 71 Abs. 1 und 2",
+     "f": "Ein Beamter erkrankt ohne eigenes Verschulden während seines Urlaubs in Italien fünf Kalendertage lang. An drei dieser Tage hätte er laut Dienstplan Dienst gehabt. Er kommt allen Melde- und Nachweispflichten nach. Was gilt nach § 71 BDG?",
+     "s": [
+      {
+       "t": "Genau die Dienststunden dieser drei Tage werden nicht auf das Urlaubsausmaß angerechnet.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Wurde er ambulant in einer Krankenanstalt behandelt, braucht er zusätzlich zu deren Bestätigung eine behördliche Bestätigung über die Zulassung des Arztes.",
+       "w": false,
+       "k": "§ 71 Abs. 2: Bei stationärer oder ambulanter Behandlung in einer Krankenanstalt ist keine behördliche Bestätigung nötig, wenn deren Bestätigung vorgelegt wird."
+      },
+      {
+       "t": "Das ärztliche Zeugnis hätte er noch während des Urlaubs an die Dienststelle schicken müssen.",
+       "w": false,
+       "k": "§ 71 Abs. 2: Das Zeugnis ist beim Wiederantritt des Dienstes ohne schuldhafte Verzögerung vorzulegen."
+      },
+      {
+       "t": "Hätte die Erkrankung genau drei Kalendertage gedauert, würden die Dienststunden dieser Tage ebenfalls nicht auf das Urlaubsausmaß angerechnet.",
+       "w": false,
+       "k": "§ 71 Abs. 1: Die Erkrankung muss länger als drei Kalendertage gedauert haben."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -7100,6 +7380,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-78e-4",
+     "ref": "§ 78e Abs. 1 bis 4",
+     "f": "Ein Beamter mit sechs Jahren im Bundesdienst beantragt ein Sabbatical: zwölf Monate Freistellung innerhalb einer dreijährigen Rahmenzeit. Was gilt nach § 78e BDG?",
+     "s": [
+      {
+       "t": "Die Freistellung darf erst nach einem Jahr Dienstleistungszeit angetreten werden.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "In der Dienstleistungszeit muss er mehr Stunden leisten als ohne Sabbatical, um die Freistellung einzuarbeiten.",
+       "w": false,
+       "k": "§ 78e Abs. 1 und 4: Er leistet Dienst in dem Ausmaß, das ohne Sabbatical gelten würde. Der Ausgleich erfolgt über die anteilige Bezugskürzung."
+      },
+      {
+       "t": "Ist voraussichtlich keine geeignete Vertretung möglich, obwohl sie erforderlich ist, darf die Dienstbehörde der Vereinbarung trotzdem zustimmen.",
+       "w": false,
+       "k": "§ 78e Abs. 2: Die Dienstbehörde darf die Vereinbarung dann nicht eingehen, der Antrag ist abzuweisen."
+      },
+      {
+       "t": "Mit Zustimmung der Dienstbehörde kann er die Freistellung auf zwei Blöcke zu je sechs Monaten aufteilen.",
+       "w": false,
+       "k": "§ 78e Abs. 3: Die Freistellung ist ungeteilt zu verbrauchen."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -7817,6 +8125,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-109-6",
+     "ref": "§ 109 Abs. 2",
+     "f": "Ein Dienstvorgesetzter hält bei einer leichten Dienstpflichtverletzung eine Ermahnung für ausreichend und teilt sie dem Beamten am 1. Juni 2026 nachweislich mit. Was gilt nach § 109 BDG?",
+     "s": [
+      {
+       "t": "Von einer Disziplinaranzeige an die Dienstbehörde ist abzusehen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Begeht der Beamte in den folgenden drei Jahren keine weitere Dienstpflichtverletzung, sind die Aufzeichnungen über die Ermahnung danach zu vernichten.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Begeht der Beamte im Jahr 2028 eine weitere Dienstpflichtverletzung, sind die Aufzeichnungen trotzdem drei Jahre nach der Mitteilung zu vernichten.",
+       "w": false,
+       "k": "§ 109 Abs. 2: Die Vernichtung setzt voraus, dass in diesem Zeitraum keine weitere Dienstpflichtverletzung begangen wurde."
+      },
+      {
+       "t": "Die Ermahnung wird erst wirksam, wenn die Bundesdisziplinarbehörde sie bestätigt hat.",
+       "w": false,
+       "k": "§ 109 Abs. 2: Verlangt wird nur die nachweisliche Mitteilung an den Beamten."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -8163,6 +8499,62 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-112-13",
+     "ref": "§ 112 Abs. 4 und 5",
+     "f": "Ein Beamter mit einem ungekürzten Monatsbezug von 3.600 € ist suspendiert. Während der Suspendierung nimmt er eine erwerbsmäßige Nebenbeschäftigung auf und hat daraus Einkünfte von 1.500 € im Monat. Was gilt nach § 112 Abs. 5 BDG?",
+     "s": [
+      {
+       "t": "Die Kürzung seines Monatsbezugs erhöht sich um 300 €.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Gibt er die Einkünfte nicht bekannt, gilt ein Betrag in Höhe seines Monatsbezugs als monatliches Einkommen aus der Nebenbeschäftigung.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Die Kürzung seines Monatsbezugs erhöht sich um die gesamten 1.500 €.",
+       "w": false,
+       "k": "§ 112 Abs. 5: Es zählt nur der Teil, der ein Drittel des Monatsbezugs übersteigt, hier 1.500 € minus 1.200 €, also 300 €."
+      },
+      {
+       "t": "Die Kürzung erhöht sich nur dann, wenn die Nebenbeschäftigung unzulässig ist.",
+       "w": false,
+       "k": "§ 112 Abs. 5: Es genügt, dass er während der Suspendierung eine erwerbsmäßige Nebenbeschäftigung aufnimmt oder ausweitet."
+      }
+     ],
+     "lv": 3
+    },
+    {
+     "id": "bdg-112-14",
+     "ref": "§ 112 Abs. 3, 4 und 7",
+     "f": "Die Dienstbehörde hat einen Beamten vorläufig suspendiert. Nun entscheidet die Bundesdisziplinarbehörde. Welche Aussagen zum weiteren Verfahren sind richtig?",
+     "s": [
+      {
+       "t": "Verfügt die Bundesdisziplinarbehörde keine Suspendierung, kann der Disziplinaranwalt Beschwerde an das Bundesverwaltungsgericht erheben.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Verfügt die Bundesdisziplinarbehörde die Suspendierung, wird der während der vorläufigen Suspendierung über die gekürzten Bezüge hinaus ausbezahlte Betrag hereingebracht.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Erhebt der Beamte Beschwerde gegen die vorläufige Suspendierung, darf er bis zur Entscheidung wieder Dienst versehen.",
+       "w": false,
+       "k": "§ 112 Abs. 7: Die Beschwerde hat keine aufschiebende Wirkung."
+      },
+      {
+       "t": "Hebt die Bundesdisziplinarbehörde eine Suspendierung später auf, steht dem Disziplinaranwalt dagegen kein Rechtsmittel zu.",
+       "w": false,
+       "k": "§ 112 Abs. 3: Auch gegen die Aufhebung kann der Disziplinaranwalt Beschwerde an das Bundesverwaltungsgericht erheben."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -8629,6 +9021,62 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-AHG-10",
+     "ref": "AHG § 1 Abs. 1, § 3 Abs. 1",
+     "f": "Ein Polizist beschädigt bei einer rechtswidrigen Amtshandlung in Vollziehung der Gesetze leicht fahrlässig die Kamera eines Unbeteiligten. Was gilt nach dem Amtshaftungsgesetz?",
+     "s": [
+      {
+       "t": "Der Rechtsträger haftet dem Unbeteiligten für den Schaden, obwohl den Polizisten nur leichte Fahrlässigkeit trifft.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Hat der Rechtsträger den Schaden ersetzt, kann er vom Polizisten einen gemäßigten Rückersatz begehren.",
+       "w": false,
+       "k": "AHG § 3 Abs. 1: Rückersatz gibt es nur bei Vorsatz oder grober Fahrlässigkeit."
+      },
+      {
+       "t": "Der Unbeteiligte kann nach dem Amtshaftungsgesetz statt Geld eine gleichwertige Kamera verlangen.",
+       "w": false,
+       "k": "AHG § 1 Abs. 1: Der Schaden ist nur in Geld zu ersetzen."
+      },
+      {
+       "t": "Weil ein Rückersatz ausscheidet, haftet der Polizist dem Unbeteiligten unmittelbar.",
+       "w": false,
+       "k": "AHG § 1 Abs. 1: Dem Geschädigten haftet das Organ nicht."
+      }
+     ],
+     "lv": 3
+    },
+    {
+     "id": "bdg-AHG-11",
+     "ref": "AHG § 1 Abs. 1 bis 3",
+     "f": "Ein Vertragsbediensteter wurde von einer Gemeinde bestellt, handelt aber in Vollziehung der Gesetze als Organ des Bundes. Dabei schädigt er rechtswidrig und schuldhaft eine Bürgerin. Was gilt nach § 1 AHG?",
+     "s": [
+      {
+       "t": "Der Bund haftet der Bürgerin, auch wenn er den Vertragsbediensteten nicht bestellt hat.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Die Gemeinde haftet der Bürgerin zur ungeteilten Hand mit dem Bund.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Zahlt die Gemeinde den Schaden, hat sie gegen den Bund einen Anspruch auf Rückersatz.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Als Vertragsbediensteter ist der Handelnde kein Organ, daher scheidet Amtshaftung aus.",
+       "w": false,
+       "k": "AHG § 1 Abs. 2: Es ist gleich, ob das Verhältnis zum Rechtsträger nach öffentlichem oder privatem Recht zu beurteilen ist."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -8862,6 +9310,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-Regress-9",
+     "ref": "AHG § 3 Abs. 1 und 2, § 4; DHG § 2 Abs. 2",
+     "f": "Der Rechtsträger hat einem Geschädigten 8.000 € nach dem Amtshaftungsgesetz ersetzt. Der Beamte hatte ohne Weisung und grob fahrlässig gehandelt. Was gilt für den Rückersatz?",
+     "s": [
+      {
+       "t": "Der Rechtsträger kann vom Beamten Rückersatz begehren.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Das Gericht kann den Rückersatz aus Gründen der Billigkeit mäßigen und dabei etwa den Grad der Ausbildung und die Arbeitsbedingungen berücksichtigen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Hätte der Beamte vorsätzlich gehandelt, könnte das Gericht den Rückersatz ebenso mäßigen.",
+       "w": false,
+       "k": "AHG § 3 Abs. 2: Die Mäßigung ist nur bei grober Fahrlässigkeit vorgesehen."
+      },
+      {
+       "t": "Hätte ein offenbar unzuständiger Vorgesetzter die Handlung angeordnet, wäre der Rückersatz ausgeschlossen.",
+       "w": false,
+       "k": "AHG § 4: Wer die Weisung eines offenbar unzuständigen Vorgesetzten befolgt, ist vom Rückersatz nicht befreit."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -9067,6 +9543,34 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-OHG-8",
+     "ref": "OHG § 1 Abs. 1, § 2 Abs. 2, § 3 Abs. 1, § 5",
+     "f": "Ein Beamter beschädigt in Vollziehung der Gesetze rechtswidrig und leicht fahrlässig ein Dienstfahrzeug des Bundes. Der Schaden wird dem Bund am 10. März 2026 bekannt. Was gilt nach dem Organhaftpflichtgesetz?",
+     "s": [
+      {
+       "t": "Der Ersatzanspruch verjährt grundsätzlich drei Jahre nach Ablauf des 10. März 2026.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Trifft den Beamten nur ein minderer Grad des Versehens, kann das Gericht den Ersatz ganz erlassen.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Der Bund kann keinen Ersatz verlangen, weil das Organ nur für Vorsatz und grobe Fahrlässigkeit haftet.",
+       "w": false,
+       "k": "OHG § 1 Abs. 1 und § 2 Abs. 2: Auch leichte Fahrlässigkeit genügt. Beim Verschulden ist nur die entschuldbare Fehlleistung ausgenommen."
+      },
+      {
+       "t": "Wäre der Schaden dem Bund nie bekannt geworden, könnte der Anspruch auch nicht verjähren.",
+       "w": false,
+       "k": "OHG § 5: Ist der Schaden nicht bekannt geworden, verjährt der Anspruch zehn Jahre nach der Entstehung des Schadens."
+      }
+     ],
+     "lv": 3
     }
    ]
   },
@@ -9188,6 +9692,62 @@
       }
      ],
      "lv": 1
+    },
+    {
+     "id": "bdg-PolBEG-5",
+     "ref": "PolBEG § 1, § 2 Abs. 1, § 4 Abs. 2",
+     "f": "Ein Polizist macht im Vollziehungsbereich des Bundes bei der Ausübung von Zwangsbefugnissen rechtmäßig von der Schusswaffe Gebrauch. Dabei wird ein unbeteiligter Passant verletzt und seine Jacke zerstört. Ihn trifft kein Verschulden. Was gilt nach dem PolBEG?",
+     "s": [
+      {
+       "t": "Der Passant kann Ersatz vom Bund verlangen, obwohl der Schusswaffengebrauch rechtmäßig war.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Deckt eine Versicherung einen Teil des Schadens, ersetzt der Bund nur den nicht gedeckten Teil.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Der Passant hat für seine Verletzung auch Anspruch auf Schmerzengeld.",
+       "w": false,
+       "k": "PolBEG § 2 Abs. 1: Ein Anspruch auf Schmerzengeld besteht nicht."
+      },
+      {
+       "t": "Erfährt der Passant erst nach der Entschädigung von einem anrechenbaren Versicherungsanspruch, muss er ihn binnen einem Monat dem Bundesminister für Inneres mitteilen.",
+       "w": true,
+       "k": ""
+      }
+     ],
+     "lv": 3
+    },
+    {
+     "id": "bdg-PolBEG-6",
+     "ref": "PolBEG § 2 Abs. 2, § 3",
+     "f": "Die Polizei befreit eine Geisel durch eine im Waffengebrauchsgesetz 1969 genannte Maßnahme im Vollziehungsbereich des Bundes. Dabei wird die Geisel verletzt und ihr Auto beschädigt. Die Maßnahme lag überwiegend in ihrem Interesse. Was gilt nach dem PolBEG?",
+     "s": [
+      {
+       "t": "Auch für den Schaden am Auto steht der Geisel ein Ersatz durch den Bund zu.",
+       "w": false,
+       "k": "PolBEG § 2 Abs. 2: Lag die Maßnahme im überwiegenden Interesse des Geschädigten, besteht bei Sachschäden kein Ersatzanspruch."
+      },
+      {
+       "t": "Für die Verletzung steht der Geisel ein Ersatz nach Billigkeit zu.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Soweit der Bund Ersatz leistet, gehen Ersatzansprüche der Geisel gegen den Geiselnehmer auf den Bund über.",
+       "w": true,
+       "k": ""
+      },
+      {
+       "t": "Gegen die einschreitenden Beamten ist ein Rückersatz des Bundes in jedem Fall ausgeschlossen.",
+       "w": false,
+       "k": "PolBEG § 3 Abs. 2: Der Bund kann Rückersatz nach den Bestimmungen des Amtshaftungsgesetzes geltend machen."
+      }
+     ],
+     "lv": 3
     }
    ]
   }
