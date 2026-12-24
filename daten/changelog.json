@@ -1,5 +1,29 @@
 [
  {
+  "v": 14,
+  "s": "4.0",
+  "n": "Serie und Prüfungen",
+  "d": "24.12.2026",
+  "t": [
+   {
+    "h": "Tagesziel und Serie",
+    "x": "Mit jedem Lerntag in Folge wird dein Feuerkelch wertvoller. Zwei Pausentage pro Woche sind frei."
+   },
+   {
+    "h": "Lexis Laufbahn",
+    "x": "Lexi steigt mit deinem Lernstand vom Aspiranten bis zum General auf."
+   },
+   {
+    "h": "Prüfungsraum für E2a und E1",
+    "x": "14 Fragen, 30 Minuten, keine Hilfe: Wer besteht, bekommt ein Zeugnis und steigt auf."
+   },
+   {
+    "h": "20 neue schwere Fragen",
+    "x": "Jeder Bereich hat jetzt mindestens acht schwere Fragen."
+   }
+  ]
+ },
+ {
   "v": 13,
   "s": "3.1",
   "n": "Feinschliff",

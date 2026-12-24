@@ -1,0 +1,39 @@
+/* Tagesziel, Serie, Siegel, Laufbahn (Konzept Wunsch 60) */
+.heute{display:grid;gap:10px}
+.hk{display:flex;align-items:center;gap:13px}.hk>div{min-width:0}.hk b{display:block;font-size:16.5px;line-height:1.25}.hk span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.zring{flex:none;display:block}
+.heute{gap:14px}
+.hs{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:13px}.hs b{display:block;font-size:14.5px;line-height:1.25}.hs span{display:block;font-size:13px;color:var(--mute)}
+.heute>.hs:first-child{border:0;padding:0}
+.wt{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;color:var(--mute)}.wt span{display:grid;justify-items:center;gap:4px}
+.wt i{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center}.wt svg{width:20px;height:20px}
+.wt .leer i{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.wt .gelernt i{background:var(--acc);color:var(--on)}.wt .pause i{color:var(--acc)}.wt .kommt i{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.wt .heut{color:var(--ink);font-weight:700}.wt .heut:not(.gelernt) i{background:none;box-shadow:inset 0 0 0 2px var(--acc)}
+.nst{border-top:1px solid var(--line);padding-top:12px}.nsh{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}.nsh b{font-size:14.5px}.nsh span{color:var(--mute);align-self:flex-end;text-align:right}
+.nst p{font-size:13.5px;color:var(--mute);margin:7px 0 0}.nst p b{color:var(--ink)}
+.nst .pbtn{width:100%;margin-top:11px}.alle .prf{color:var(--acc);font-weight:700;border-top:1px solid var(--line);margin-top:4px;padding-top:9px}
+.er .ern{flex:1;min-width:0}.er .nst{border:0;padding:2px 0}.er .nst b{display:inline;font-size:inherit}.er .nsh b{font-size:14.5px}
+.kal{border-top:1px solid var(--line);padding-top:8px}.kalh{display:flex;align-items:center;justify-content:space-between;font-size:14.5px}.kalh button{border:0;background:none;color:var(--acc);font-size:24px;line-height:1;width:44px;height:44px}.kalh button[disabled]{opacity:.25}
+.kalt{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}.kalt em{font-style:normal;font-size:12px;color:var(--mute);padding-bottom:3px}
+.kalt span{position:relative;display:grid;place-items:center;height:32px;color:var(--mute)}.kalt b{position:relative;font-weight:500;width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+.kalt span::before{content:"";position:absolute;inset:0 50%;background:var(--soft)}.kalt .li::before{left:0}.kalt .re::before{right:0}
+.kalt .gelernt b{background:var(--acc);color:var(--on);font-weight:700}.kalt .pause b{background:var(--soft);color:var(--acc);font-weight:700}.kalt .heut:not(.gelernt) b{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink);font-weight:700}
+.kall{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--mute);margin:10px 0 0}.kall span{width:12px;height:12px;border-radius:50%;background:var(--acc)}.kall .l2{background:var(--soft);box-shadow:inset 0 0 0 1px var(--acc);margin-left:12px}
+.alle{margin-top:10px;border-top:1px solid var(--line)}.alle summary{color:var(--acc);font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center;cursor:pointer}.alle ol{list-style:none;margin:0;padding:0}.alle li{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--mute)}.alle .ist{color:var(--ink);font-weight:700}.alle .war{color:var(--ink)}
+.dlg .nst{text-align:left;margin:14px 0 16px}
+.hmix{font-size:12.5px;color:var(--mute);text-align:center;margin:-3px 0 0}
+.lnk{border:0;background:none;color:var(--acc);font-weight:700;font-size:13px;padding:13px 2px 13px 14px;margin:-13px 0;text-transform:none;letter-spacing:0}
+.hz{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mute);margin:0 2px 8px}.hzb{flex:1;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.hzb i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.hz.voll{color:var(--ok)}.hz.voll .hzb i{background:var(--ok)}
+.erb{padding:2px 14px}.er{display:flex;align-items:center;gap:12px;padding:10px 0}.er+.er{border-top:1px solid var(--line)}.eic{flex:none;width:48px;display:grid;place-items:center}.eic svg{max-width:48px;height:auto}.er b{display:block;font-size:15px}.er small{display:block;font-size:13px;color:var(--mute)}.erb .hmix{padding:4px 0 12px}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12.5px;color:var(--mute)}.k3 b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+.lfb{display:flex;align-items:center;gap:22px}.lfl{flex:none;width:92px;padding-left:4px}.lfl svg{width:88px;height:auto}.lfb>div:last-child{flex:1;min-width:0;padding-left:8px}.lfb b{display:block;font-size:18px}.lfb span{display:block;font-size:13px;color:var(--mute)}.lfb+.nst{margin-top:14px}
+.sec .leg{gap:4px;font-size:12.5px;color:var(--ink)}.sgl{display:inline-block;vertical-align:middle;flex:none}
+.sgt{font-size:13px;font-weight:700;margin:12px 0 7px}.sgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:9px 4px}.sgg span{display:grid;justify-items:center;gap:2px}.sgg small{font-size:11.5px;color:var(--mute);white-space:nowrap}
+.abz{display:flex;align-items:center;gap:12px;padding:10px 0;color:var(--mute)}.abz+.abz{border-top:1px solid var(--line)}.abz i{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px dashed var(--mute);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}.abz b{display:block;font-size:14.5px;font-weight:600}.abz small{display:block;font-size:12.5px}
+.abz.da b{color:var(--ink)}.abz.da i{background:var(--acc);border:0;color:var(--on)}
+.regeln p{font-size:13.5px;color:var(--mute);padding:7px 0}.regeln b{display:block;color:var(--ink);font-size:14px}
+.tile .tsg{position:absolute;right:8px;bottom:7px;line-height:0}
+.dlg.rgd svg{width:150px;margin-bottom:12px}
+html.rm .rgd .tap{animation:none!important}
